@@ -8,8 +8,8 @@ const timeBreak = document.getElementById("break")
 let mode = "focus"
 
 const durations = {
-   focus: 50 * 60,
-   break: 10 * 60
+   focus: 25 * 60,
+   break: 5 * 60
 }
 
 let total = durations[mode];
