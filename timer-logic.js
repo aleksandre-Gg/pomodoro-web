@@ -65,7 +65,6 @@ start.addEventListener("click", () => {
         clearInterval(interval)
         interval = null;
         isRunning = false;
-
         startToPause();
         dimLabels();
         return;
@@ -84,12 +83,12 @@ start.addEventListener("click", () => {
     if (timeRemaining < 0) { //timer is below 0, switching to break/focus
         if (mode === "focus") {
             mode = "break"
-            ring.classList.remove("stroke-orange-800");
-            ring.classList.add("stroke-teal-600")
+            ring.classList.remove("stroke-[#A93434]");
+            ring.classList.add("stroke-[#34958D]")
         } else {
             mode = "focus"
-            ring.classList.remove("stroke-teal-600");
-            ring.classList.add("stroke-orange-800")
+            ring.classList.remove("stroke-[#34958D]");
+            ring.classList.add("stroke-[#A93434]")
         }   
         total = durations[mode]
         timeRemaining = total
@@ -112,8 +111,8 @@ reset.addEventListener("click", () => {
    updateTimer();
    dimLabels();
    
-   ring.classList.remove("stroke-teal-600")
-   ring.classList.add("stroke-orange-800");
+   ring.classList.remove("stroke-[#34958D]")
+   ring.classList.add("stroke-[#A93434]");
 
    start.dataset.state = "idle";
    start.textContent = "Start";
