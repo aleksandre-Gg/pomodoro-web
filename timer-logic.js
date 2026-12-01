@@ -1,9 +1,14 @@
 const start = document.getElementById("start-button");
 const reset = document.getElementById("reset-button");
 const timer = document.getElementById("timer");
+
 const ring =  document.getElementById("ring");
 const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
+
+const settingsNav = document.getElementById("settings");
+const settingsWindow = document.getElementById("settings-dialog");
+const closeButton = document.getElementById("close-button");
 
 let mode = "focus"
 
@@ -116,6 +121,15 @@ reset.addEventListener("click", () => {
 
    start.dataset.state = "idle";
    start.textContent = "Start";
+})
+
+//modals
+settingsNav.addEventListener("click", () => {
+    settingsWindow.showModal();
+})
+
+closeButton.addEventListener("click", () => {
+    settingsWindow.close()
 })
 
 updateTimer()
