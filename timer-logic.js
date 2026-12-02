@@ -132,5 +132,30 @@ closeButton.addEventListener("click", () => {
     settingsWindow.close()
 })
 
+const presets = document.querySelectorAll("#presets button");
+
+presets.forEach((CurrentPreset) => {
+    CurrentPreset.addEventListener("click", () => {
+        const [focus, breakTime] = CurrentPreset.textContent.split("/").map(Number);
+        durations.focus = focus * 60;
+        durations.break = breakTime * 60;   
+    
+        presets.forEach((otherPreset) => {
+            if (otherPreset == CurrentPreset) { //active state
+                otherPreset.classList.remove("text-[#A93434]");
+                otherPreset.classList.add("bg-[#A93434]", "text-stone-300");
+            }
+            else { //inactive state
+                otherPreset.classList.remove("bg-[#A93434]", "text-stone-300");
+                otherPreset.classList.add("text-[#A93434]");
+            }
+        });
+        total = durations[mode]
+        timeRemaining = total;
+        updateTimer() 
+        
+    })
+})
+
 updateTimer()
 dimLabels()
