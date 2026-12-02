@@ -150,10 +150,18 @@ presets.forEach((CurrentPreset) => {
                 otherPreset.classList.add("text-[#A93434]");
             }
         });
+        clearInterval(interval)
+        interval = null;
+        isRunning = false
+        mode = "focus"
         total = durations[mode]
         timeRemaining = total;
+
+        start.textContent = "Start";
+        ring.classList.remove("stroke-[#34958D]");
+        ring.classList.add("stroke-[#A93434]"); //reset ring color
         updateTimer() 
-        
+        dimLabels()
     })
 })
 
