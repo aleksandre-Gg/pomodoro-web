@@ -165,5 +165,15 @@ presets.forEach((CurrentPreset) => {
     })
 })
 
+const inputs = document.querySelectorAll("#settings-dialog input[type='text']");
+
+inputs.forEach((input) => {
+  input.addEventListener("input", () => {
+    const characters = input.value.split("");
+    const digits = characters.filter((char) => char >= "0" && char <= "9");
+    input.value = digits.join("");
+  });
+});
+
 updateTimer()
 dimLabels()
