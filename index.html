@@ -51,7 +51,7 @@
         	<button id="reset-button" class="cursor-pointer border-2 border-neutral-800 rounded-full text-neutral-800 px-6 py-2">Reset</button>
 		</div>
 		<!--modal window-->
-    	<dialog id="settings-dialog" class="backdrop:bg-black/60 text-left rounded-lg bg-stone-300 text-neutral-800 p-4 mx-auto my-auto w-100 h-120 md:w-140 md:h-140">
+    	<dialog id="settings-dialog" class="backdrop:bg-black/60 text-left rounded-lg bg-stone-300 text-neutral-800 p-4 mx-auto my-auto w-100 h-125 md:w-140 md:h-140">
         	<div class="flex justify-between items-center border-b-1 border-neutral-800/40 pb-2">
             	<h1 class="text-lg md:text-xl">Settings</h1>
             	<button id="close-button" class="focus:outline-none cursor-pointer text-3xl md:text-4xl text-neutral-800/40 font-normal">&times;</button>
@@ -73,7 +73,7 @@
       				<p class="font-semibold text-base md:text-lg">Focus</p>
       				<p class="text-neutral-800/60 text-sm md:text-base">(minutes)</p>
     			</div>
-    			<input type="text" inputmode="numeric" maxlength="3" class="w-12 md:w-15 rounded-md border-2 border-neutral-800/60 text-neutral-800 text-center"/>
+    			<input type="text" id="input-focus" inputmode="numeric" maxlength="3" class="w-12 md:w-15 rounded-md border-2 border-neutral-800/60 text-neutral-800 text-center"/>
   			</div>
         	<div class="mt-2 flex flex-col gap-6">
   				<div class="flex items-center gap-4">
@@ -82,7 +82,7 @@
       				<p class="font-semibold text-base md:text-lg">Break</p>
       				<p class="text-neutral-800/60 text-sm md:text-base">(minutes)</p>
     			</div>
-    			<input type="text" inputmode="numeric" maxlength="3" class="w-12 md:w-15 rounded-md border-2 border-neutral-800/60 text-neutral-800 text-center"/>
+    			<input type="text" id="input-break" inputmode="numeric" maxlength="3" class="w-12 md:w-15 rounded-md border-2 border-neutral-800/60 text-neutral-800 text-center"/>
   			</div>
         	<div class="mt-2 flex flex-col gap-6">
   				<div class="flex items-center gap-4">
@@ -96,7 +96,11 @@
   					<input type="checkbox" value="" class="sr-only peer">
 					<div class="relative w-11 h-6 md:w-[52px] md:h-7 bg-neutral-800/60 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:md:h-6 after:md:w-6 after:transition-all peer-checked:bg-[#A93434]"></div>
 				</label>
-  			</div>	
+  			</div>
+			<div class="mt-4 flex justify-center items-center gap-6">
+				<button id="save-button" class="w-20 h-10 md:w-30 text-sm md:text-base cursor-pointer border-2 border-neutral-800 rounded-full bg-neutral-800 text-stone-300">Save</button>
+				<button id="clear-button" class="w-20 h-10 md:w-30 text-sm md:text-base cursor-pointer border-2 border-neutral-800 rounded-full text-neutral-800">Clear</button>
+			</div>
     	</dialog>
 	  </section>
     </main>
