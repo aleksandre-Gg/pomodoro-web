@@ -22,6 +22,8 @@ const durations = {
    break: 5 * 60
 }
 
+const clearDurations = { ...durations} //copied for clearing input values
+
 let total = durations[mode];
 let timeRemaining = total;
 
@@ -192,12 +194,21 @@ const saveChanges = () => {
 
 saveButton.addEventListener("click", saveChanges);
 
+clearButton.addEventListener("click", () => {
+  focusInput.value = "";
+  breakInput.value = "";
+
+  durations.focus = clearDurations.focus;
+  durations.break = clearDurations.break;
+});
+
 settingsWindow.addEventListener("close", () => {
   focusInput.value = "";
   breakInput.value = "";
   presetFocus = null;
   presetBreak = null;
 })
+
 
 updateTimer()
 dimLabels()
