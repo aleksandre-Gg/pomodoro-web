@@ -12,10 +12,14 @@ const closeButton = document.getElementById("close-button");
 
 const focusInput = document.getElementById("input-focus");
 const breakInput = document.getElementById("input-break");
+const breakToggle = document.getElementById("break-toggle");
+
 const saveButton = document.getElementById("save-button");
 const clearButton = document.getElementById("clear-button");
 
+
 let mode = "focus"
+let autoSwitch = true; //breakToggle default
 
 const durations = {
    focus: 25 * 60,
@@ -103,14 +107,27 @@ start.addEventListener("click", () => {
             ring.classList.remove("stroke-[#34958D]");
             ring.classList.add("stroke-[#A93434]")
         }   
+
         total = durations[mode]
         timeRemaining = total
-        
         updateTimer()
+
+        if (!autoSwitch) {
+            clearInterval(interval);
+            interval = null;
+            isRunning = false;
+
+            startToPause();
+            dimLabels();
+            return;
+        }
+
         startToPause();
         updateModeLabels();
-    }     
-    }, 1000); //runs every sec
+    }   
+
+    updateTimer();  
+  }, 1000); //runs every sec
 })
 
 const resetTimer = () => {
@@ -178,8 +195,11 @@ inputs.forEach((input) => {
 });
 
 const saveChanges = () => {
-  const focusMinutes = Number(focusInput.value) || presetFocus || 0; //if input is empty use preset values
-  const breakMinutes = Number(breakInput.value) || presetBreak || 0;
+  const defaultFocusMinutes = durations.focus / 60;
+  const defaultBreakMinutes = durations.break / 60;
+
+  const focusMinutes = focusInput.value !== "" ? Number(focusInput.value) : (presetFocus ?? defaultFocusMinutes); //if input !empty use value, else if preset exists use that, else use default value
+  const breakMinutes = breakInput.value !== "" ? Number(breakInput.value) : (presetBreak ?? defaultBreakMinutes);
   
   focusInput.classList.toggle("border-red-700", focusInput.value !== "" && focusMinutes === 0);
   breakInput.classList.toggle("border-red-700", breakInput.value !== "" && breakMinutes === 0);
@@ -188,6 +208,8 @@ const saveChanges = () => {
   
   durations.focus = focusMinutes * 60;
   durations.break = breakMinutes * 60;
+
+  autoSwitch = breakToggle.checked;
   
   presetFocus = null;
   presetBreak = null;
