@@ -1,16 +1,32 @@
 const start = document.getElementById("start-button");
 const reset = document.getElementById("reset-button");
 const timer = document.getElementById("timer");
+
 const ring =  document.getElementById("ring");
 const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
 
+const settingsNav = document.getElementById("settings");
+const settingsWindow = document.getElementById("settings-dialog");
+const closeButton = document.getElementById("close-button");
+
+const focusInput = document.getElementById("input-focus");
+const breakInput = document.getElementById("input-break");
+const breakToggle = document.getElementById("break-toggle");
+
+const saveButton = document.getElementById("save-button");
+const clearButton = document.getElementById("clear-button");
+
+
 let mode = "focus"
+let autoSwitch = true; //breakToggle default
 
 const durations = {
    focus: 25 * 60,
    break: 5 * 60
 }
+
+const clearDurations = { ...durations} //copied for clearing input values
 
 let total = durations[mode];
 let timeRemaining = total;
@@ -28,6 +44,7 @@ const updateTimer = () => {
     // 2 to make sure it stays 2 digits
     //padstart works on strings only 
 }
+
 
 const startToPause = () => {
   if (isRunning) {
@@ -90,33 +107,138 @@ start.addEventListener("click", () => {
             ring.classList.remove("stroke-[#34958D]");
             ring.classList.add("stroke-[#A93434]")
         }   
+
         total = durations[mode]
         timeRemaining = total
-        
         updateTimer()
+
+        if (!autoSwitch) {
+            clearInterval(interval);
+            interval = null;
+            isRunning = false;
+
+            startToPause();
+            dimLabels();
+            return;
+        }
+
         startToPause();
         updateModeLabels();
-    }     
-    }, 1000); //runs every sec
+    }   
+
+    updateTimer();  
+  }, 1000); //runs every sec
 })
 
-reset.addEventListener("click", () => {
-   clearInterval(interval) 
+const resetTimer = () => {
+   clearInterval(interval)
    interval = null;
    isRunning = false
    mode = "focus"
    total = durations[mode]
    timeRemaining = total;
-   
+
    updateTimer();
    dimLabels();
-   
+
    ring.classList.remove("stroke-[#34958D]")
    ring.classList.add("stroke-[#A93434]");
 
    start.dataset.state = "idle";
    start.textContent = "Start";
+}
+
+reset.addEventListener("click", resetTimer);
+
+//modals
+settingsNav.addEventListener("click", () => {
+    settingsWindow.showModal();
 })
+
+closeButton.addEventListener("click", () => {
+    settingsWindow.close()
+})
+
+const presets = document.querySelectorAll("#presets button");
+
+let presetFocus = null;
+let presetBreak = null;
+
+presets.forEach((preset) => {
+  preset.addEventListener("click", () => {
+    const [focus, breakTime] = preset.textContent.split("/").map(Number);
+    if (!focus || !breakTime) return;
+
+    presetFocus = focus;
+    presetBreak = breakTime;
+
+    presets.forEach((currentPreset) => {
+      if (currentPreset === preset) { //active state
+        currentPreset.classList.remove("text-[#A93434]");
+        currentPreset.classList.add("bg-[#A93434]", "text-stone-300");
+      } else { //inactive state
+        currentPreset.classList.remove("bg-[#A93434]", "text-stone-300");
+        currentPreset.classList.add("text-[#A93434]");
+      }
+    });
+  });
+});
+
+const inputs = document.querySelectorAll("#settings-dialog input[type='text']");
+
+inputs.forEach((input) => {
+  input.addEventListener("input", () => {
+    const characters = input.value.split("");
+    const digits = characters.filter((char) => char >= "0" && char <= "9");
+    input.value = digits.join("");
+  });
+});
+
+const saveChanges = () => {
+  const defaultFocusMinutes = durations.focus / 60;
+  const defaultBreakMinutes = durations.break / 60;
+
+  const focusMinutes = focusInput.value !== "" ? Number(focusInput.value) : (presetFocus ?? defaultFocusMinutes); //if input !empty use value, else if preset exists use that, else use default value
+  const breakMinutes = breakInput.value !== "" ? Number(breakInput.value) : (presetBreak ?? defaultBreakMinutes);
+  
+  focusInput.classList.toggle("border-red-700", focusInput.value !== "" && focusMinutes === 0);
+  breakInput.classList.toggle("border-red-700", breakInput.value !== "" && breakMinutes === 0);
+
+  if (focusMinutes === 0 || breakMinutes === 0) return;
+  
+  durations.focus = focusMinutes * 60;
+  durations.break = breakMinutes * 60;
+
+  autoSwitch = breakToggle.checked;
+  
+  presetFocus = null;
+  presetBreak = null;
+
+  resetTimer();
+  settingsWindow.close();
+};
+
+saveButton.addEventListener("click", saveChanges);
+
+const resetInputs = () => {
+  focusInput.value = "";
+  breakInput.value = "";
+  focusInput.classList.remove("border-red-700");
+  breakInput.classList.remove("border-red-700");
+};
+
+clearButton.addEventListener("click", () => {
+  resetInputs();
+  durations.focus = clearDurations.focus;
+  durations.break = clearDurations.break;
+});
+
+settingsWindow.addEventListener("close", () => {
+  resetInputs();
+  presetFocus = null;
+  presetBreak = null;
+});
+
 
 updateTimer()
 dimLabels()
