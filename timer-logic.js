@@ -41,6 +41,7 @@ const updateTimer = () => {
     //padstart works on strings only 
 }
 
+
 const startToPause = () => {
   if (isRunning) {
     start.dataset.state = "running";
@@ -177,11 +178,14 @@ inputs.forEach((input) => {
 });
 
 const saveChanges = () => {
-  const focusMinutes = Number(focusInput.value) || presetFocus; //if input is empty use preset values
-  const breakMinutes = Number(breakInput.value) || presetBreak;
+  const focusMinutes = Number(focusInput.value) || presetFocus || 0; //if input is empty use preset values
+  const breakMinutes = Number(breakInput.value) || presetBreak || 0;
+  
+  focusInput.classList.toggle("border-red-700", focusInput.value !== "" && focusMinutes === 0);
+  breakInput.classList.toggle("border-red-700", breakInput.value !== "" && breakMinutes === 0);
 
-  if (!focusMinutes || !breakMinutes) return 
-
+  if (focusMinutes === 0 || breakMinutes === 0) return;
+  
   durations.focus = focusMinutes * 60;
   durations.break = breakMinutes * 60;
   
@@ -194,20 +198,24 @@ const saveChanges = () => {
 
 saveButton.addEventListener("click", saveChanges);
 
-clearButton.addEventListener("click", () => {
+const resetInputs = () => {
   focusInput.value = "";
   breakInput.value = "";
+  focusInput.classList.remove("border-red-700");
+  breakInput.classList.remove("border-red-700");
+};
 
+clearButton.addEventListener("click", () => {
+  resetInputs();
   durations.focus = clearDurations.focus;
   durations.break = clearDurations.break;
 });
 
 settingsWindow.addEventListener("close", () => {
-  focusInput.value = "";
-  breakInput.value = "";
+  resetInputs();
   presetFocus = null;
   presetBreak = null;
-})
+});
 
 
 updateTimer()
