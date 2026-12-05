@@ -39,10 +39,21 @@ const updateTimer = () => {
     const seconds = timeRemaining % 60; 
 
     timer.textContent = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}` 
-    updateRing();
+
     //padstart for adding 0 in front of numbers below 10. 
     // 2 to make sure it stays 2 digits
     //padstart works on strings only 
+
+    if (isRunning) {
+        document.title = `${timer.textContent} ${mode.charAt(0).toUpperCase() + mode.slice(1)} - Pomodoro Web`;
+    }
+    else if (!isRunning && timeRemaining < total) {
+        document.title = `(Paused) ${timer.textContent} - Pomodoro Web`
+    }
+    else {
+        document.title = "Pomodoro Web";
+    }
+    updateRing();
 }
 
 
@@ -82,6 +93,7 @@ start.addEventListener("click", () => {
         clearInterval(interval)
         interval = null;
         isRunning = false;
+        updateTimer();
         startToPause();
         dimLabels();
         return;
