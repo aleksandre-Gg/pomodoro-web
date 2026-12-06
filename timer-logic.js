@@ -1,14 +1,14 @@
 const start = document.getElementById("start-button");
 const reset = document.getElementById("reset-button");
-const timer = document.getElementById("timer");
+const pause = document.getElementById("pause-button");
 
+const timer = document.getElementById("timer");
 const ring =  document.getElementById("ring");
 const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
 
 const settingsNav = document.getElementById("settings");
 const settingsWindow = document.getElementById("settings-dialog");
-const closeButton = document.getElementById("close-button");
 
 const focusInput = document.getElementById("input-focus");
 const breakInput = document.getElementById("input-break");
@@ -16,6 +16,7 @@ const breakToggle = document.getElementById("break-toggle");
 
 const saveButton = document.getElementById("save-button");
 const clearButton = document.getElementById("clear-button");
+const closeButton = document.getElementById("close-button");
 
 
 let mode = "focus"
@@ -59,12 +60,12 @@ const updateTimer = () => {
 
 const startToPause = () => {
   if (isRunning) {
-    start.dataset.state = "running";
-    start.textContent = "\u2161"; //II
-
+    start.classList.add("hidden");
+    pause.classList.remove("hidden");
   } else {
     start.dataset.state = "idle";
-    start.textContent = "Start";
+    start.classList.remove("hidden");
+    pause.classList.add("hidden");
   }
 }
 
@@ -88,7 +89,7 @@ const updateModeLabels = () => {
     }
 }
 
-start.addEventListener("click", () => {
+const toggleTimer = ("click", () => {
     if (isRunning) { //pause event! stop interval, timeRemaining stores its value
         clearInterval(interval)
         interval = null;
@@ -142,6 +143,9 @@ start.addEventListener("click", () => {
   }, 1000); //runs every sec
 })
 
+start.addEventListener("click", toggleTimer);
+pause.addEventListener("click", toggleTimer);
+
 const resetTimer = () => {
    clearInterval(interval)
    interval = null;
@@ -156,8 +160,7 @@ const resetTimer = () => {
    ring.classList.remove("stroke-[#34958D]")
    ring.classList.add("stroke-[#A93434]");
 
-   start.dataset.state = "idle";
-   start.textContent = "Start";
+   startToPause();
 }
 
 reset.addEventListener("click", resetTimer);
