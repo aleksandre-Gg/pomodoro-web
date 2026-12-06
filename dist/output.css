@@ -387,6 +387,12 @@
   .stroke-\[\#A93434\] {
     stroke: #A93434;
   }
+  .stroke-neutral-800\/30 {
+    stroke: color-mix(in srgb, oklch(26.9% 0 none) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      stroke: color-mix(in oklab, var(--color-neutral-800) 30%, transparent);
+    }
+  }
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
