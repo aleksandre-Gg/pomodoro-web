@@ -30,10 +30,10 @@
     --text-4xl--line-height: calc(2.5 / 2.25);
     --text-5xl: 3rem;
     --text-5xl--line-height: 1;
-    --font-weight-light: 300;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
+    --font-weight-bold: 700;
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
     --radius-2xl: 1rem;
@@ -276,8 +276,14 @@
   .w-12 {
     width: calc(var(--spacing) * 12);
   }
+  .w-15 {
+    width: calc(var(--spacing) * 15);
+  }
   .w-20 {
     width: calc(var(--spacing) * 20);
+  }
+  .w-25 {
+    width: calc(var(--spacing) * 25);
   }
   .w-56 {
     width: calc(var(--spacing) * 56);
@@ -456,9 +462,9 @@
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
   }
-  .font-light {
-    --tw-font-weight: var(--font-weight-light);
-    font-weight: var(--font-weight-light);
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
   }
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
@@ -488,12 +494,6 @@
     color: color-mix(in srgb, oklch(26.9% 0 none) 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
-    }
-  }
-  .text-neutral-800\/80 {
-    color: color-mix(in srgb, oklch(26.9% 0 none) 80%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-neutral-800) 80%, transparent);
     }
   }
   .text-stone-300 {
@@ -611,6 +611,9 @@
     }
     .md\:w-15 {
       width: calc(var(--spacing) * 15);
+    }
+    .md\:w-20 {
+      width: calc(var(--spacing) * 20);
     }
     .md\:w-30 {
       width: calc(var(--spacing) * 30);

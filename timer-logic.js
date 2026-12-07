@@ -72,20 +72,20 @@ const startToPause = () => {
 const updateRing = () => ring.style.strokeDashoffset = -(1 - timeRemaining / total); //pathlength 1; 1=3000
 
 const dimLabels = () => {
-    timeFocus.classList.add("font-light","text-neutral-800/80")
-    timeBreak.classList.add("font-light","text-neutral-800/80")
-    timeFocus.classList.remove("font-medium","text-neutral-800")
-    timeBreak.classList.remove("font-medium","text-neutral-800")
+    timeFocus.classList.add("text-neutral-800/60")
+    timeBreak.classList.add("text-neutral-800/60")
+    timeFocus.classList.remove("font-bold","text-neutral-800")
+    timeBreak.classList.remove("font-bold","text-neutral-800")
 }
 const updateModeLabels = () => {
     dimLabels()
 
     if (mode === "focus") {
-        timeFocus.classList.remove("font-light","text-neutral-800/80")
-        timeFocus.classList.add("font-medium", "text-neutral-800")
+        timeFocus.classList.remove("text-neutral-800/60")
+        timeFocus.classList.add("font-bold", "text-neutral-800")
     } else if (mode === "break") {
-        timeBreak.classList.remove("font-light","text-neutral-800/80")
-        timeBreak.classList.add("font-medium", "text-neutral-800")
+        timeBreak.classList.remove("text-neutral-800/60")
+        timeBreak.classList.add("font-bold", "text-neutral-800")
     }
 }
 

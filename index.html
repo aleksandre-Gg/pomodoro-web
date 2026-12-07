@@ -40,18 +40,18 @@
 			  <circle id="ring" cx="50" cy="50" r="45" fill="none" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1.01 2" stroke-dashoffset="0" class="stroke-[#A93434] transition-[stroke-dashoffset] duration-1000 ease-linear"/>
 			</svg>
 			<div id="timer" class="relative text-4xl md:text-5xl my-4 md:my-6"></div>
-			   <div class="flex gap-2 md:gap-3">
-				  <span id="focus" class="text-neutral-800/80 font-light">Focus</span>
-				  <span id="divider" class="text-neutral-800/80 font-light">|</span> 
-				  <span id="break" class="text-neutral-800/80 font-light">Break</span>
+			   <div class="flex gap-2 items-center">
+				  <span id="focus" class="text-neutral-800/60">Focus</span>
+				  <span id="divider" class="text-neutral-800/60">|</span> 
+				  <span id="break" class="text-neutral-800/60">Break</spclass="text-neutral-an>
 				</div>
 		  	</div>
 		</div>
 		<!--buttons-->
 		<div class="action-buttons flex justify-center gap-6 text-sm">
-        	<button id="pause-button" class="hidden cursor-pointer border-2 border-neutral-800 rounded-full text-neutral-800 px-6 py-2"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" stroke="#262626" stroke-width="1.44" color="rgb(38, 38, 38)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M9 7C9 6.44772 8.55228 6 8 6C7.44772 6 7 6.44772 7 7V17C7 17.5523 7.44772 18 8 18C8.55228 18 9 17.5523 9 17V7ZM17 7C17 6.44772 16.5523 6 16 6C15.4477 6 15 6.44772 15 7V17C15 17.5523 15.4477 18 16 18C16.5523 18 17 17.5523 17 17V7Z" fill="#262626"></path> </g></svg></button>
-			<button id="start-button" class="cursor-pointer border-2 border-neutral-800 bg-neutral-800 rounded-full text-stone-300 px-6 py-2 hover:bg-stone-300 hover:text-neutral-800 transition">Start</button>
-        	<button id="reset-button" class="cursor-pointer border-2 border-neutral-800 rounded-full text-neutral-800 px-6 py-2">Reset</button>
+        	<button id="pause-button" class="w-15 h-10 md:w-20 hidden flex items-center justify-center cursor-pointer border-2 border-neutral-800 rounded-full text-neutral-800"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" stroke="#262626" stroke-width="1.44" color="rgb(38, 38, 38)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M9 7C9 6.44772 8.55228 6 8 6C7.44772 6 7 6.44772 7 7V17C7 17.5523 7.44772 18 8 18C8.55228 18 9 17.5523 9 17V7ZM17 7C17 6.44772 16.5523 6 16 6C15.4477 6 15 6.44772 15 7V17C15 17.5523 15.4477 18 16 18C16.5523 18 17 17.5523 17 17V7Z" fill="#262626"></path> </g></svg></button>
+			<button id="start-button" class="w-25 h-10 md:w-30 cursor-pointer border-2 border-neutral-800 bg-neutral-800 rounded-full text-stone-300 px-6 py-2 hover:bg-stone-300 hover:text-neutral-800 transition">Start</button>
+        	<button id="reset-button" class="w-25 h-10 md:w-30 cursor-pointer border-2 border-neutral-800 rounded-full text-neutral-800 px-6 py-2">Reset</button>
 		</div>
 		<!--modal window-->
     	<dialog id="settings-dialog" class="backdrop:bg-black/60 text-left rounded-lg bg-stone-300 text-neutral-800 p-4 mx-auto my-auto w-100 h-125 md:w-140 md:h-140">
