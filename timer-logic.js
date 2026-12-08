@@ -7,6 +7,11 @@ const ring =  document.getElementById("ring");
 const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
 
+const dialog = document.querySelector(".dialog");
+
+const customizeNav = document.getElementById("customize");
+const customizeWindow = document.getElementById("customize-dialog");
+
 const settingsNav = document.getElementById("settings");
 const settingsWindow = document.getElementById("settings-dialog");
 
@@ -14,9 +19,11 @@ const focusInput = document.getElementById("input-focus");
 const breakInput = document.getElementById("input-break");
 const breakToggle = document.getElementById("break-toggle");
 
-const saveButton = document.getElementById("save-button");
-const clearButton = document.getElementById("clear-button");
-const closeButton = document.getElementById("close-button");
+const saveButton = document.querySelector(".save-button");
+const clearButton = document.querySelector(".clear-button");
+const closeButton = document.querySelectorAll(".close-button");
+
+
 
 
 let mode = "focus"
@@ -170,9 +177,15 @@ settingsNav.addEventListener("click", () => {
     settingsWindow.showModal();
 })
 
-closeButton.addEventListener("click", () => {
-    settingsWindow.close()
+customizeNav.addEventListener("click", () => {
+    customizeWindow.showModal();
 })
+
+closeButton.forEach((button) => {
+    button.addEventListener("click", () => {
+        button.closest("dialog").close(); //closest dialog to button
+    });
+});
 
 const presets = document.querySelectorAll("#presets button");
 
@@ -253,7 +266,6 @@ settingsWindow.addEventListener("close", () => {
   presetFocus = null;
   presetBreak = null;
 });
-
 
 updateTimer()
 dimLabels()
