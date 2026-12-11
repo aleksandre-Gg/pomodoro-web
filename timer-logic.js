@@ -267,5 +267,28 @@ settingsWindow.addEventListener("close", () => {
   presetBreak = null;
 });
 
+//default theme modes
+const modeInputs = document.querySelectorAll('input[name="mode"]');
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+let themeMode = localStorage.getItem("mode") || "auto";
+
+const applyMode = () => {
+  const isDark = themeMode === "dark" || (themeMode === "auto" && systemDark.matches); //if mode is dark or auto matches dark
+  document.documentElement.classList.toggle("dark", isDark);
+}
+
+modeInputs.forEach(input => {
+  input.checked = input.value === themeMode; 
+
+  input.addEventListener("change", () => {
+    themeMode = input.value;
+    localStorage.setItem("mode", themeMode);
+    applyMode();
+  });
+});
+
+systemDark.addEventListener("change", applyMode);
+
+applyMode()
 updateTimer()
 dimLabels()
