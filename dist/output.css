@@ -271,6 +271,9 @@
   .h-6 {
     height: calc(var(--spacing) * 6);
   }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
@@ -294,6 +297,9 @@
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
   }
   .w-11 {
     width: calc(var(--spacing) * 11);
@@ -343,6 +349,9 @@
   .flex-col {
     flex-direction: column;
   }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
   .place-items-center {
     place-items: center;
   }
@@ -360,6 +369,9 @@
   }
   .gap-2 {
     gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
   }
   .gap-4 {
     gap: calc(var(--spacing) * 4);
@@ -595,6 +607,12 @@
       color: color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
     }
   }
+  .text-neutral-800\/70 {
+    color: color-mix(in srgb, oklch(26.9% 0 none) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-neutral-800) 70%, transparent);
+    }
+  }
   .text-stone-300 {
     color: var(--color-stone-300);
   }
@@ -608,6 +626,9 @@
   }
   .outline-offset-0 {
     outline-offset: 0px;
+  }
+  .outline-offset-1 {
+    outline-offset: 1px;
   }
   .outline-transparent {
     outline-color: transparent;
@@ -742,6 +763,9 @@
     .md\:h-7 {
       height: calc(var(--spacing) * 7);
     }
+    .md\:h-9 {
+      height: calc(var(--spacing) * 9);
+    }
     .md\:h-30 {
       height: calc(var(--spacing) * 30);
     }
@@ -753,6 +777,9 @@
     }
     .md\:w-5 {
       width: calc(var(--spacing) * 5);
+    }
+    .md\:w-9 {
+      width: calc(var(--spacing) * 9);
     }
     .md\:w-15 {
       width: calc(var(--spacing) * 15);
@@ -778,8 +805,20 @@
     .md\:-rotate-90 {
       rotate: calc(90deg * -1);
     }
+    .md\:flex-row {
+      flex-direction: row;
+    }
+    .md\:items-center {
+      align-items: center;
+    }
+    .md\:justify-between {
+      justify-content: space-between;
+    }
     .md\:justify-end {
       justify-content: flex-end;
+    }
+    .md\:justify-start {
+      justify-content: flex-start;
     }
     .md\:gap-3 {
       gap: calc(var(--spacing) * 3);
