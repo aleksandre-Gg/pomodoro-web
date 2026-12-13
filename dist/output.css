@@ -10,9 +10,7 @@
       "Courier New", monospace;
     --color-red-700: oklch(50.5% 0.213 27.518);
     --color-neutral-400: oklch(70.8% 0 none);
-    --color-neutral-500: oklch(55.6% 0 none);
     --color-neutral-800: oklch(26.9% 0 none);
-    --color-neutral-900: oklch(20.5% 0 none);
     --color-stone-300: oklch(86.9% 0.005 56.366);
     --color-black: #000;
     --color-white: #fff;
@@ -45,6 +43,9 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
+    --color-bg: var(--theme-bg);
+    --color-text: var(--theme-text);
+    --color-accent: var(--theme-accent);
   }
 }
 @layer base {
@@ -418,23 +419,11 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
-  .border-\[\#A93434\] {
-    border-color: #A93434;
+  .border-accent {
+    border-color: var(--color-accent);
   }
   .border-neutral-400 {
     border-color: var(--color-neutral-400);
-  }
-  .border-neutral-500 {
-    border-color: var(--color-neutral-500);
-  }
-  .border-neutral-800 {
-    border-color: var(--color-neutral-800);
-  }
-  .border-neutral-800\/40 {
-    border-color: color-mix(in srgb, oklch(26.9% 0 none) 40%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-neutral-800) 40%, transparent);
-    }
   }
   .border-neutral-800\/60 {
     border-color: color-mix(in srgb, oklch(26.9% 0 none) 60%, transparent);
@@ -454,17 +443,38 @@
   .border-stone-300 {
     border-color: var(--color-stone-300);
   }
+  .border-text {
+    border-color: var(--color-text);
+  }
+  .border-text\/40 {
+    border-color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-text) 40%, transparent);
+    }
+  }
+  .border-text\/60 {
+    border-color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-text) 60%, transparent);
+    }
+  }
+  .border-text\/70 {
+    border-color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-text) 70%, transparent);
+    }
+  }
   .bg-\[\#A93434\] {
     background-color: #A93434;
   }
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+  .bg-bg {
+    background-color: var(--color-bg);
+  }
   .bg-neutral-800 {
     background-color: var(--color-neutral-800);
-  }
-  .bg-neutral-800\/60 {
-    background-color: color-mix(in srgb, oklch(26.9% 0 none) 60%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
-    }
   }
   .bg-neutral-800\/90 {
     background-color: color-mix(in srgb, oklch(26.9% 0 none) 90%, transparent);
@@ -474,6 +484,15 @@
   }
   .bg-stone-300 {
     background-color: var(--color-stone-300);
+  }
+  .bg-text {
+    background-color: var(--color-text);
+  }
+  .bg-text\/60 {
+    background-color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-text) 60%, transparent);
+    }
   }
   .bg-linear-to-r {
     --tw-gradient-position: to right;
@@ -502,16 +521,28 @@
   .stroke-\[\#A93434\] {
     stroke: #A93434;
   }
+  .stroke-accent {
+    stroke: var(--color-accent);
+  }
   .stroke-neutral-800\/30 {
     stroke: color-mix(in srgb, oklch(26.9% 0 none) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       stroke: color-mix(in oklab, var(--color-neutral-800) 30%, transparent);
     }
   }
+  .stroke-stone-300 {
+    stroke: var(--color-stone-300);
+  }
   .stroke-stone-300\/70 {
     stroke: color-mix(in srgb, oklch(86.9% 0.005 56.366) 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       stroke: color-mix(in oklab, var(--color-stone-300) 70%, transparent);
+    }
+  }
+  .stroke-text\/40 {
+    stroke: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      stroke: color-mix(in oklab, var(--color-text) 40%, transparent);
     }
   }
   .p-3 {
@@ -593,14 +624,14 @@
   .text-\[\#A93434\] {
     color: #A93434;
   }
+  .text-accent {
+    color: var(--color-accent);
+  }
+  .text-bg {
+    color: var(--color-bg);
+  }
   .text-neutral-800 {
     color: var(--color-neutral-800);
-  }
-  .text-neutral-800\/40 {
-    color: color-mix(in srgb, oklch(26.9% 0 none) 40%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-neutral-800) 40%, transparent);
-    }
   }
   .text-neutral-800\/60 {
     color: color-mix(in srgb, oklch(26.9% 0 none) 60%, transparent);
@@ -608,14 +639,29 @@
       color: color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
     }
   }
-  .text-neutral-800\/70 {
-    color: color-mix(in srgb, oklch(26.9% 0 none) 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-neutral-800) 70%, transparent);
-    }
-  }
   .text-stone-300 {
     color: var(--color-stone-300);
+  }
+  .text-text {
+    color: var(--color-text);
+  }
+  .text-text\/40 {
+    color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-text) 40%, transparent);
+    }
+  }
+  .text-text\/60 {
+    color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-text) 60%, transparent);
+    }
+  }
+  .text-text\/70 {
+    color: var(--color-text);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-text) 70%, transparent);
+    }
   }
   .ring {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
@@ -659,14 +705,14 @@
     --tw-border-style: none;
     border-style: none;
   }
-  :is(:where(.peer):checked ~ .peer-checked\:bg-\[\#A93434\]) {
-    background-color: #A93434;
+  :is(:where(.peer):checked ~ .peer-checked\:bg-accent) {
+    background-color: var(--color-accent);
   }
-  :is(:where(.peer):checked ~ .peer-checked\:text-\[\#A93434\]) {
-    color: #A93434;
+  :is(:where(.peer):checked ~ .peer-checked\:text-accent) {
+    color: var(--color-accent);
   }
-  :is(:where(.peer):checked ~ .peer-checked\:outline-\[\#A93434\]) {
-    outline-color: #A93434;
+  :is(:where(.peer):checked ~ .peer-checked\:outline-accent) {
+    outline-color: var(--color-accent);
   }
   :is(:where(.peer):focus ~ .peer-focus\:outline-none) {
     --tw-outline-style: none;
@@ -676,8 +722,8 @@
     outline-style: var(--tw-outline-style);
     outline-width: 2px;
   }
-  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:outline-\[\#A93434\]) {
-    outline-color: #A93434;
+  :is(:where(.peer):focus-visible ~ .peer-focus-visible\:outline-accent) {
+    outline-color: var(--color-accent);
   }
   .backdrop\:bg-black\/60::backdrop {
     background-color: color-mix(in srgb, #000 60%, transparent);
@@ -729,11 +775,11 @@
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   @media (hover: hover) {
-    .hover\:bg-stone-300:hover {
-      background-color: var(--color-stone-300);
+    .hover\:bg-bg:hover {
+      background-color: var(--color-bg);
     }
-    .hover\:text-neutral-800:hover {
-      color: var(--color-neutral-800);
+    .hover\:text-text:hover {
+      color: var(--color-text);
     }
   }
   .focus\:outline-none:focus {
@@ -869,77 +915,48 @@
     --tw-translate-x: -100%;
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
-  .dark\:border-stone-300:where(.dark, .dark *) {
-    border-color: var(--color-stone-300);
-  }
-  .dark\:border-stone-300\/40:where(.dark, .dark *) {
-    border-color: color-mix(in srgb, oklch(86.9% 0.005 56.366) 40%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-stone-300) 40%, transparent);
-    }
-  }
-  .dark\:border-stone-300\/60:where(.dark, .dark *) {
-    border-color: color-mix(in srgb, oklch(86.9% 0.005 56.366) 60%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-stone-300) 60%, transparent);
-    }
-  }
   .dark\:bg-neutral-800:where(.dark, .dark *) {
     background-color: var(--color-neutral-800);
   }
-  .dark\:bg-neutral-900:where(.dark, .dark *) {
-    background-color: var(--color-neutral-900);
-  }
-  .dark\:bg-stone-300:where(.dark, .dark *) {
-    background-color: var(--color-stone-300);
-  }
-  .dark\:bg-stone-300\/60:where(.dark, .dark *) {
-    background-color: color-mix(in srgb, oklch(86.9% 0.005 56.366) 60%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-stone-300) 60%, transparent);
-    }
-  }
-  .dark\:stroke-stone-300\/50:where(.dark, .dark *) {
-    stroke: color-mix(in srgb, oklch(86.9% 0.005 56.366) 50%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      stroke: color-mix(in oklab, var(--color-stone-300) 50%, transparent);
-    }
-  }
-  .dark\:text-neutral-800:where(.dark, .dark *) {
-    color: var(--color-neutral-800);
-  }
-  .dark\:text-neutral-900:where(.dark, .dark *) {
-    color: var(--color-neutral-900);
-  }
-  .dark\:text-stone-300:where(.dark, .dark *) {
-    color: var(--color-stone-300);
-  }
-  .dark\:text-stone-300\/40:where(.dark, .dark *) {
-    color: color-mix(in srgb, oklch(86.9% 0.005 56.366) 40%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-stone-300) 40%, transparent);
-    }
-  }
-  .dark\:text-stone-300\/60:where(.dark, .dark *) {
-    color: color-mix(in srgb, oklch(86.9% 0.005 56.366) 60%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-stone-300) 60%, transparent);
-    }
-  }
-  .dark\:text-stone-300\/70:where(.dark, .dark *) {
-    color: color-mix(in srgb, oklch(86.9% 0.005 56.366) 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-stone-300) 70%, transparent);
-    }
-  }
-  @media (hover: hover) {
-    .hover\:dark\:bg-neutral-900:hover:where(.dark, .dark *) {
-      background-color: var(--color-neutral-900);
-    }
-    .hover\:dark\:text-stone-300:hover:where(.dark, .dark *) {
-      color: var(--color-stone-300);
-    }
-  }
+}
+:root {
+  --theme-bg: #d6d3d1;
+  --theme-text: #262626;
+  --theme-accent: #A93434;
+  --theme-break-ring: #34958D;
+}
+:root.dark {
+  --theme-bg: #171717;
+  --theme-text: #d6d3d1;
+  --theme-accent: #A93434;
+  --theme-break-ring: #34958D;
+}
+[data-state="green"] {
+  --theme-bg: #1E3B2F;
+  --theme-text: #E4CB95;
+  --theme-accent: #88A263;
+  --theme-countdown: #F8ECD6;
+}
+[data-state="orange"] {
+  --theme-bg: #EFC98D;
+  --theme-text: #8D3C0E;
+  --theme-accent: #D26B0A;
+}
+[data-state="blue"] {
+  --theme-bg: #003149;
+  --theme-text: #57B3EB;
+  --theme-accent: #7ED0EC;
+  --theme-countdown: #E9F4FD;
+}
+[data-state="purple"] {
+  --theme-bg: #2E1E3F;
+  --theme-text: #BCB8E8;
+  --theme-accent: #6B52B5;
+}
+[data-state="pink"] {
+  --theme-bg: #D6B2B2;
+  --theme-text: #873A3B;
+  --theme-accent: #C16666;
 }
 @property --tw-rotate-x {
   syntax: "*";

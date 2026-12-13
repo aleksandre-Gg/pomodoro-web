@@ -1,2 +1,56 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-bg: var(--theme-bg);
+    --color-text: var(--theme-text);
+    --color-accent: var(--theme-accent);
+    --color-countdown: var(--theme-countdown, var(--theme-accent)); /*use accent theme as fallback*/
+    --color-break-ring: var(--theme-break-ring, var(--theme-accent));
+}
+
+:root {
+    --theme-bg: #d6d3d1;
+    --theme-text: #262626;
+    --theme-accent: #A93434;
+    --theme-break-ring: #34958D;
+}
+
+:root.dark {
+    --theme-bg: #171717;
+    --theme-text: #d6d3d1;
+    --theme-accent: #A93434;
+    --theme-break-ring: #34958D;
+}
+
+[data-state="green"] {
+    --theme-bg: #1E3B2F;
+    --theme-text: #E4CB95;
+    --theme-accent:#88A263;
+    --theme-countdown: #F8ECD6;
+}
+
+[data-state="orange"] {
+    --theme-bg: #EFC98D;
+    --theme-text: #8D3C0E;
+    --theme-accent: #D26B0A;
+}
+
+[data-state="blue"] {
+    --theme-bg: #003149;
+    --theme-text: #57B3EB;
+    --theme-accent: #7ED0EC;
+    --theme-countdown: #E9F4FD;
+}
+
+[data-state="purple"] {
+    --theme-bg: #2E1E3F;
+    --theme-text: #BCB8E8;
+    --theme-accent: #6B52B5;
+}
+
+[data-state="pink"] {
+    --theme-bg: #D6B2B2;
+    --theme-text: #873A3B;
+    --theme-accent: #C16666;
+}
