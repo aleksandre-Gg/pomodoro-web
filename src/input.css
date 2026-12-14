@@ -5,7 +5,7 @@
     --color-bg: var(--theme-bg);
     --color-text: var(--theme-text);
     --color-accent: var(--theme-accent);
-    --color-countdown: var(--theme-countdown, var(--theme-accent)); /*use accent theme as fallback*/
+    --color-countdown: var(--theme-countdown, var(--theme-text)); /*use accent theme as fallback*/
     --color-break-ring: var(--theme-break-ring, var(--theme-accent));
 }
 

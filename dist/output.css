@@ -46,6 +46,8 @@
     --color-bg: var(--theme-bg);
     --color-text: var(--theme-text);
     --color-accent: var(--theme-accent);
+    --color-countdown: var(--theme-countdown, var(--theme-text));
+    --color-break-ring: var(--theme-break-ring, var(--theme-accent));
   }
 }
 @layer base {
@@ -464,9 +466,6 @@
       border-color: color-mix(in oklab, var(--color-text) 70%, transparent);
     }
   }
-  .bg-\[\#A93434\] {
-    background-color: #A93434;
-  }
   .bg-accent {
     background-color: var(--color-accent);
   }
@@ -515,14 +514,14 @@
   .to-50\% {
     --tw-gradient-to-position: 50%;
   }
-  .stroke-\[\#34958D\] {
-    stroke: #34958D;
-  }
   .stroke-\[\#A93434\] {
     stroke: #A93434;
   }
   .stroke-accent {
     stroke: var(--color-accent);
+  }
+  .stroke-break-ring {
+    stroke: var(--color-break-ring);
   }
   .stroke-neutral-800\/30 {
     stroke: color-mix(in srgb, oklch(26.9% 0 none) 30%, transparent);
@@ -621,26 +620,20 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
-  .text-\[\#A93434\] {
-    color: #A93434;
-  }
   .text-accent {
     color: var(--color-accent);
   }
   .text-bg {
     color: var(--color-bg);
   }
-  .text-neutral-800 {
-    color: var(--color-neutral-800);
+  .text-countdown {
+    color: var(--color-countdown);
   }
-  .text-neutral-800\/60 {
-    color: color-mix(in srgb, oklch(26.9% 0 none) 60%, transparent);
+  .text-countdown\/60 {
+    color: var(--color-countdown);
     @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
+      color: color-mix(in oklab, var(--color-countdown) 60%, transparent);
     }
-  }
-  .text-stone-300 {
-    color: var(--color-stone-300);
   }
   .text-text {
     color: var(--color-text);

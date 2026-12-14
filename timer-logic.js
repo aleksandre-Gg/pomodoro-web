@@ -23,9 +23,6 @@ const saveButton = document.querySelector(".save-button");
 const clearButton = document.querySelector(".clear-button");
 const closeButton = document.querySelectorAll(".close-button");
 
-
-
-
 let mode = "focus"
 let autoSwitch = true; //breakToggle default
 
@@ -79,20 +76,20 @@ const startToPause = () => {
 const updateRing = () => ring.style.strokeDashoffset = -(1 - timeRemaining / total); //pathlength 1; 1=3000
 
 const dimLabels = () => {
-    timeFocus.classList.add("text-text/60")
-    timeBreak.classList.add("text-text/60")
-    timeFocus.classList.remove("font-bold","text-text")
-    timeBreak.classList.remove("font-bold","text-text")
+    timeFocus.classList.add("text-countdown/60")
+    timeBreak.classList.add("text-countdown/60")
+    timeFocus.classList.remove("font-bold","text-countdown")
+    timeBreak.classList.remove("font-bold","text-countdown")
 }
 const updateModeLabels = () => {
     dimLabels()
 
     if (mode === "focus") {
-        timeFocus.classList.remove("text-text/60")
-        timeFocus.classList.add("font-bold", "text-text")
+        timeFocus.classList.remove("text-countdown/60")
+        timeFocus.classList.add("font-bold", "text-countdown")
     } else if (mode === "break") {
-        timeBreak.classList.remove("text-text/60")
-        timeBreak.classList.add("font-bold", "text-text")
+        timeBreak.classList.remove("text-countdown/60")
+        timeBreak.classList.add("font-bold", "text-countdown")
     }
 }
 
@@ -121,10 +118,10 @@ const toggleTimer = ("click", () => {
         if (mode === "focus") {
             mode = "break"
             ring.classList.remove("stroke-accent");
-            ring.classList.add("stroke-[#34958D]")
+            ring.classList.add("stroke-break-ring")
         } else {
             mode = "focus"
-            ring.classList.remove("stroke-[#34958D]");
+            ring.classList.remove("stroke-break-ring");
             ring.classList.add("stroke-accent")
         }   
 
@@ -164,7 +161,7 @@ const resetTimer = () => {
    updateTimer();
    dimLabels();
 
-   ring.classList.remove("stroke-[#34958D]")
+   ring.classList.remove("stroke-break-ring")
    ring.classList.add("stroke-accent");
 
    startToPause();
