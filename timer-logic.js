@@ -7,6 +7,11 @@ const ring =  document.getElementById("ring");
 const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
 
+const dialog = document.querySelector(".dialog");
+
+const customizeNav = document.getElementById("customize");
+const customizeWindow = document.getElementById("customize-dialog");
+
 const settingsNav = document.getElementById("settings");
 const settingsWindow = document.getElementById("settings-dialog");
 
@@ -14,10 +19,9 @@ const focusInput = document.getElementById("input-focus");
 const breakInput = document.getElementById("input-break");
 const breakToggle = document.getElementById("break-toggle");
 
-const saveButton = document.getElementById("save-button");
-const clearButton = document.getElementById("clear-button");
-const closeButton = document.getElementById("close-button");
-
+const saveButton = document.querySelector(".save-button");
+const clearButton = document.querySelector(".clear-button");
+const closeButton = document.querySelectorAll(".close-button");
 
 let mode = "focus"
 let autoSwitch = true; //breakToggle default
@@ -72,20 +76,20 @@ const startToPause = () => {
 const updateRing = () => ring.style.strokeDashoffset = -(1 - timeRemaining / total); //pathlength 1; 1=3000
 
 const dimLabels = () => {
-    timeFocus.classList.add("text-neutral-800/60")
-    timeBreak.classList.add("text-neutral-800/60")
-    timeFocus.classList.remove("font-bold","text-neutral-800")
-    timeBreak.classList.remove("font-bold","text-neutral-800")
+    timeFocus.classList.add("text-countdown/60")
+    timeBreak.classList.add("text-countdown/60")
+    timeFocus.classList.remove("font-bold","text-countdown")
+    timeBreak.classList.remove("font-bold","text-countdown")
 }
 const updateModeLabels = () => {
     dimLabels()
 
     if (mode === "focus") {
-        timeFocus.classList.remove("text-neutral-800/60")
-        timeFocus.classList.add("font-bold", "text-neutral-800")
+        timeFocus.classList.remove("text-countdown/60")
+        timeFocus.classList.add("font-bold", "text-countdown")
     } else if (mode === "break") {
-        timeBreak.classList.remove("text-neutral-800/60")
-        timeBreak.classList.add("font-bold", "text-neutral-800")
+        timeBreak.classList.remove("text-countdown/60")
+        timeBreak.classList.add("font-bold", "text-countdown")
     }
 }
 
@@ -113,12 +117,12 @@ const toggleTimer = ("click", () => {
     if (timeRemaining < 0) { //timer is below 0, switching to break/focus
         if (mode === "focus") {
             mode = "break"
-            ring.classList.remove("stroke-[#A93434]");
-            ring.classList.add("stroke-[#34958D]")
+            ring.classList.remove("stroke-accent");
+            ring.classList.add("stroke-break-ring")
         } else {
             mode = "focus"
-            ring.classList.remove("stroke-[#34958D]");
-            ring.classList.add("stroke-[#A93434]")
+            ring.classList.remove("stroke-break-ring");
+            ring.classList.add("stroke-accent")
         }   
 
         total = durations[mode]
@@ -157,8 +161,8 @@ const resetTimer = () => {
    updateTimer();
    dimLabels();
 
-   ring.classList.remove("stroke-[#34958D]")
-   ring.classList.add("stroke-[#A93434]");
+   ring.classList.remove("stroke-break-ring")
+   ring.classList.add("stroke-accent");
 
    startToPause();
 }
@@ -170,9 +174,15 @@ settingsNav.addEventListener("click", () => {
     settingsWindow.showModal();
 })
 
-closeButton.addEventListener("click", () => {
-    settingsWindow.close()
+customizeNav.addEventListener("click", () => {
+    customizeWindow.showModal();
 })
+
+closeButton.forEach((button) => {
+    button.addEventListener("click", () => {
+        button.closest("dialog").close(); //closest dialog to button
+    });
+});
 
 const presets = document.querySelectorAll("#presets button");
 
@@ -189,11 +199,11 @@ presets.forEach((preset) => {
 
     presets.forEach((currentPreset) => {
       if (currentPreset === preset) { //active state
-        currentPreset.classList.remove("text-[#A93434]");
-        currentPreset.classList.add("bg-[#A93434]", "text-stone-300");
+        currentPreset.classList.remove("text-text");
+        currentPreset.classList.add("bg-accent", "text-bg");
       } else { //inactive state
-        currentPreset.classList.remove("bg-[#A93434]", "text-stone-300");
-        currentPreset.classList.add("text-[#A93434]");
+        currentPreset.classList.remove("bg-accent", "text-bg");
+        currentPreset.classList.add("text-text");
       }
     });
   });
@@ -254,6 +264,68 @@ settingsWindow.addEventListener("close", () => {
   presetBreak = null;
 });
 
+//theme modes
+const modeInputs = document.querySelectorAll('input[name="mode"]');
+const theme = document.querySelectorAll('input[name="theme"]');
+
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+let themeColor = localStorage.getItem("theme") || ""
+let themeMode = localStorage.getItem("mode") || (themeColor ? "" : "auto"); //theme modes are auto,light,dark 
+
+const applyMode = () => {
+  const isDark = themeMode === "dark" || (themeMode === "auto" && systemDark.matches); //if mode is dark or auto matches dark
+  document.documentElement.classList.toggle("dark", isDark);
+}
+
+const applyColor = () => {
+  document.documentElement.dataset.state = themeColor 
+}
+
+modeInputs.forEach(input => {
+  input.checked = input.value === themeMode; 
+
+  input.addEventListener("change", () => {
+    themeMode = input.value;
+    localStorage.setItem("mode", themeMode);
+    delete document.documentElement.dataset.state
+    localStorage.removeItem("theme")
+
+    theme.forEach(input => {
+      input.checked = false;
+      themeColor = ""
+      applyColor()
+    })
+    
+    applyMode()
+  });
+
+});
+
+theme.forEach(input => {
+  input.checked = input.value === themeColor
+
+  input.addEventListener("change", () => {
+    themeColor = input.value
+
+    localStorage.setItem("theme", themeColor)
+    localStorage.removeItem("mode")
+
+    modeInputs.forEach(input => {
+      input.checked = false;
+      themeMode = ""
+      applyMode()
+    })
+
+    applyColor()
+  })
+
+})
+
+systemDark.addEventListener("change", applyMode);
+
+applyMode()
+applyColor()
 
 updateTimer()
 dimLabels()
