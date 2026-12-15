@@ -199,11 +199,11 @@ presets.forEach((preset) => {
 
     presets.forEach((currentPreset) => {
       if (currentPreset === preset) { //active state
-        currentPreset.classList.remove("text-text");
-        currentPreset.classList.add("bg-accent", "text-bg");
+        currentPreset.classList.remove("text-accent");
+        currentPreset.classList.add("bg-accent", "text-text");
       } else { //inactive state
-        currentPreset.classList.remove("bg-accent", "text-bg");
-        currentPreset.classList.add("text-text");
+        currentPreset.classList.remove("bg-accent", "text-text");
+        currentPreset.classList.add("text-accent");
       }
     });
   });

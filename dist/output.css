@@ -920,7 +920,7 @@
 }
 :root.dark {
   --theme-bg: #171717;
-  --theme-text: #d6d3d1;
+  --theme-text: #bab9b9;
   --theme-accent: #A93434;
   --theme-break-ring: #34958D;
 }
@@ -938,16 +938,16 @@
   --theme-break-ring: initial;
 }
 [data-state="blue"] {
-  --theme-bg: #003149;
-  --theme-text: #57B3EB;
-  --theme-accent: #7ED0EC;
-  --theme-countdown: #E9F4FD;
+  --theme-bg: #091530;
+  --theme-text: #6a88cb;
+  --theme-accent: #26429d;
+  --theme-countdown: #c9d8fa;
   --theme-break-ring: initial;
 }
 [data-state="purple"] {
-  --theme-bg: #2E1E3F;
-  --theme-text: #BCB8E8;
-  --theme-accent: #6B52B5;
+  --theme-bg: #baa6e6;
+  --theme-text: #40254c;
+  --theme-accent: #7f51bd;
   --theme-break-ring: initial;
 }
 [data-state="pink"] {
