@@ -31,9 +31,21 @@
 	</nav>
   </header>
     <main class="flex justify-center items-center flex-1">
-	  <section class="border-1 border-text p-6 rounded-2xl text-center">
-		<!--timer & focus container-->
-		<div class="m-3 md:m-6 text-xl md:text-2xl">
+	  <section class="border-1 border-text p-6 pt-3 rounded-2xl text-center">
+		<!--utility controls-->
+		<div class="text-text/60 flex justify-end items-center gap-2 pt-1">
+			<span title="Mute">
+				<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="sound-max" class="hidden cursor-pointer w-8 h-8 md:w-9 md:h-9 hover:text-text transition" fill="currentColor"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M18.36,19.36a1,1,0,0,1-.7-.29,1,1,0,0,1,0-1.41,8,8,0,0,0,0-11.32,1,1,0,0,1,1.41-1.41,10,10,0,0,1,0,14.14A1,1,0,0,1,18.36,19.36Z"></path><path d="M15.54,16.54a1,1,0,0,1-.71-.3,1,1,0,0,1,0-1.41,4,4,0,0,0,0-5.66,1,1,0,0,1,1.41-1.41,6,6,0,0,1,0,8.48A1,1,0,0,1,15.54,16.54Z"></path><path d="M11.38,4.08a1,1,0,0,0-1.09.21L6.59,8H4a2,2,0,0,0-2,2v4a2,2,0,0,0,2,2H6.59l3.7,3.71A1,1,0,0,0,11,20a.84.84,0,0,0,.38-.08A1,1,0,0,0,12,19V5A1,1,0,0,0,11.38,4.08Z"></path></g></svg>
+			</span>
+			<span title="Unmute">
+				<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" id="sound-mute" class="cursor-pointer w-8 h-8 md:w-9 md:h-9 hover:text-text transition" fill="currentColor"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M11.38,4.08a1,1,0,0,0-1.09.21L6.59,8H4a2,2,0,0,0-2,2v4a2,2,0,0,0,2,2H6.59l3.7,3.71A1,1,0,0,0,11,20a.84.84,0,0,0,.38-.08A1,1,0,0,0,12,19V5A1,1,0,0,0,11.38,4.08Z"></path><path d="M16,15.5a1,1,0,0,1-.71-.29,1,1,0,0,1,0-1.42l5-5a1,1,0,0,1,1.42,1.42l-5,5A1,1,0,0,1,16,15.5Z"></path><path d="M21,15.5a1,1,0,0,1-.71-.29l-5-5a1,1,0,0,1,1.42-1.42l5,5a1,1,0,0,1,0,1.42A1,1,0,0,1,21,15.5Z"></path></g></svg>
+			</span>
+			<span title="Deep Focus Mode">
+				<svg fill="currentColor" class="cursor-pointer w-8 h-6 md:w-9 md:h-7 hover:text-text transition" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M 19.5039 43.1524 L 36.4726 43.1524 C 37.2695 43.1524 37.7617 42.6602 37.7617 41.8633 L 37.7617 38.1133 C 37.7617 32.4414 46.0117 28.7852 46.0117 18.6602 C 46.0117 7.9961 38.7930 .8711 27.9883 .8711 C 17.1836 .8711 9.9883 7.9961 9.9883 18.6602 C 9.9883 28.7852 18.2148 32.4414 18.2148 38.1133 L 18.2148 41.8633 C 18.2148 42.6602 18.7304 43.1524 19.5039 43.1524 Z M 20.3711 49.4805 L 35.6055 49.4805 C 36.8008 49.4805 37.7617 48.4961 37.7617 47.2774 C 37.7617 46.0586 36.8008 45.0742 35.6055 45.0742 L 20.3711 45.0742 C 19.1758 45.0742 18.2148 46.0586 18.2148 47.2774 C 18.2148 48.4961 19.1758 49.4805 20.3711 49.4805 Z M 27.9883 55.1289 C 31.2226 55.1289 33.4961 53.6524 33.7304 51.3789 L 22.2461 51.3789 C 22.4570 53.6524 24.7304 55.1289 27.9883 55.1289 Z"></path></g></svg>
+			</span>
+		</div>
+		<!--timer & focus-->
+		<div class="m-3 md:m-4 text-xl md:text-2xl">
 		  <div id="timer-ring" class="relative mx-auto p-3 md:p-6 rounded-full w-56 h-56 md:w-64 md:h-64 flex flex-col items-center justify-center">
 			<svg viewBox="0 0 100 100" class="absolute w-full h-full inset-0 -rotate-90">
 			  <circle cx="50" cy="50" r="45" fill="none" stroke-width="4" class="stroke-text/40"/>
