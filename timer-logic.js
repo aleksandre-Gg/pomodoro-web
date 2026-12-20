@@ -324,6 +324,53 @@ theme.forEach(input => {
 
 systemDark.addEventListener("change", applyMode);
 
+//utilities
+const controls = document.getElementById("controls")
+const deepFocusSpan = document.getElementById("deep-focus-span")
+const focusModes = document.getElementById("focus-modes")
+
+let on = false;
+
+const toggleDeepFocus = () => {
+  on = !on;
+  document.documentElement.classList.toggle("bg-black", on);
+  document.body.classList.toggle("bg-black", on);
+
+  document.documentElement.style.setProperty("--theme-countdown", on ? "#ffffff" : "");
+
+  document.querySelectorAll("body *").forEach(el => {
+    const keep = timer.contains(el) || controls.contains(el) || focusModes.contains(el) || pause.contains(el) || reset.contains(el) || start.contains(el)
+    if (!keep) el.classList.toggle("invisible", on);
+  });
+
+  timer.classList.toggle("visible", on);
+  timer.classList.toggle("text-white", on);
+
+  focusModes.classList.toggle("visible", on);
+
+  controls.classList.toggle("visible", on);
+  controls.classList.toggle("text-white/20", on);
+
+  pause.classList.toggle("visible", on);
+  pause.classList.toggle("text-white/30", on);
+
+  reset.classList.toggle("visible", on);
+  reset.classList.toggle("text-white/30", on);
+
+  start.classList.toggle("visible", on);
+  start.classList.toggle("text-white/30", on);
+  start.classList.toggle("hover:bg-black", on);
+  start.classList.toggle("hover:text-white/30", on);
+
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && on) toggleDeepFocus();
+});
+
+deepFocusSpan.addEventListener("click", toggleDeepFocus);
+
+
 applyMode()
 applyColor()
 
