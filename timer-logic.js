@@ -349,19 +349,31 @@ const toggleDeepFocus = () => {
   focusModes.classList.toggle("visible", on);
 
   controls.classList.toggle("visible", on);
-  controls.classList.toggle("text-white/20", on);
+  controls.classList.toggle("text-white/30", on);
 
   pause.classList.toggle("visible", on);
-  pause.classList.toggle("text-white/30", on);
+  pause.classList.toggle("text-white/40", on);
+  pause.classList.toggle("border-white/60", on);
 
   reset.classList.toggle("visible", on);
-  reset.classList.toggle("text-white/30", on);
+  reset.classList.toggle("text-white/60", on);
+  reset.classList.toggle("border-white/60", on);
+
+  start.classList.toggle("bg-text", !on);
+  start.classList.toggle("text-bg", !on);
 
   start.classList.toggle("visible", on);
-  start.classList.toggle("text-white/30", on);
-  start.classList.toggle("hover:bg-black", on);
-  start.classList.toggle("hover:text-white/30", on);
+  start.classList.toggle("bg-black", on);
+  start.classList.toggle("border-white/60", on);
+  start.classList.toggle("text-white/60", on);
 
+  start.classList.toggle("hover:bg-black", on);
+  start.classList.toggle("hover:text-white/60", on);
+
+  controls.querySelectorAll("*").forEach(control => { //for each, hover states
+  control.classList.toggle("hover:text-text", !on);
+  control.classList.toggle("hover:text-white/60", on);
+});
 };
 
 document.addEventListener("keydown", (e) => {
