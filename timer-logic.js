@@ -328,19 +328,27 @@ systemDark.addEventListener("change", applyMode);
 const controls = document.getElementById("controls")
 const deepFocusSpan = document.getElementById("deep-focus-span")
 const focusModes = document.getElementById("focus-modes")
+const backgroundBlack = document.getElementById("black-transition");
 
 let on = false;
 
 const toggleDeepFocus = () => {
   on = !on;
-  document.documentElement.classList.toggle("bg-black", on);
-  document.body.classList.toggle("bg-black", on);
+
+  const keepElements = [backgroundBlack, timer, controls, focusModes, pause, reset, start];
+
+  backgroundBlack.classList.toggle("opacity-100", on);
+  backgroundBlack.classList.toggle("opacity-0", !on);
 
   document.documentElement.style.setProperty("--theme-countdown", on ? "#ffffff" : "");
 
   document.querySelectorAll("body *").forEach(el => {
-    const keep = timer.contains(el) || controls.contains(el) || focusModes.contains(el) || pause.contains(el) || reset.contains(el) || start.contains(el)
-    if (!keep) el.classList.toggle("invisible", on);
+    const keep = keepElements.some(target => target && (target.contains(el) || el.contains(target))); //returns true if el is inside target or target is inside el 
+    if (!keep) {
+      el.classList.add("transition-opacity", "duration-1000");
+      el.classList.toggle("opacity-0", on);
+      el.classList.toggle("pointer-events-none", on); //prevent clicking hidden elements
+    }
   });
 
   timer.classList.toggle("visible", on);

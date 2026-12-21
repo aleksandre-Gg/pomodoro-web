@@ -199,8 +199,8 @@
   }
 }
 @layer utilities {
-  .invisible {
-    visibility: hidden;
+  .pointer-events-none {
+    pointer-events: none;
   }
   .visible {
     visibility: visible;
@@ -219,6 +219,9 @@
   .absolute {
     position: absolute;
   }
+  .fixed {
+    position: fixed;
+  }
   .relative {
     position: relative;
   }
@@ -230,6 +233,12 @@
   }
   .left-1 {
     left: var(--spacing);
+  }
+  .z-0 {
+    z-index: 0;
+  }
+  .z-10 {
+    z-index: 10;
   }
   .m-3 {
     margin: calc(var(--spacing) * 3);
@@ -698,6 +707,12 @@
       color: color-mix(in oklab, var(--color-white) 60%, transparent);
     }
   }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .opacity-100 {
+    opacity: 100%;
+  }
   .ring {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -722,6 +737,11 @@
   }
   .transition-\[stroke-dashoffset\] {
     transition-property: stroke-dashoffset;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
