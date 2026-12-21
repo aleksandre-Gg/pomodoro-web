@@ -329,6 +329,7 @@ const controls = document.getElementById("controls")
 const deepFocusSpan = document.getElementById("deep-focus-span")
 const focusModes = document.getElementById("focus-modes")
 const backgroundBlack = document.getElementById("black-transition");
+const hideBorder = document.getElementById("hide-border")
 
 let on = false;
 
@@ -350,6 +351,9 @@ const toggleDeepFocus = () => {
       el.classList.toggle("pointer-events-none", on); //prevent clicking hidden elements
     }
   });
+
+  hideBorder.classList.add("transition-colors", "duration-1000");
+  hideBorder.classList.toggle("border-transparent", on);
 
   timer.classList.toggle("visible", on);
   timer.classList.toggle("text-white", on);
