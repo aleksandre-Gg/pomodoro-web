@@ -274,6 +274,13 @@ settingsWindow.addEventListener("close", () => {
   presetBreak = null;
 });
 
+settingsWindow.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    saveChanges();
+  }
+});
+
 //theme modes
 const modeInputs = document.querySelectorAll('input[name="mode"]');
 const theme = document.querySelectorAll('input[name="theme"]');
