@@ -346,7 +346,7 @@ let on = false;
 const toggleDeepFocus = () => {
   on = !on;
 
-  const keepElements = [backgroundBlack, timer, controls, focusModes, pause, reset, start, plusMinutes];
+  const keepElements = [backgroundBlack, timer, controls, focusModes, pause, reset, start, add5mins];
 
   backgroundBlack.classList.toggle("opacity-100", on);
   backgroundBlack.classList.toggle("opacity-0", !on);
@@ -388,9 +388,9 @@ const toggleDeepFocus = () => {
   start.classList.toggle("border-white/60", on);
   start.classList.toggle("text-white/60", on);
 
-  plusMinutes.classList.toggle("visible", on);
-  plusMinutes.classList.toggle("text-white/60", on);
-  plusMinutes.classList.toggle("border-white/60", on);
+  add5mins.classList.toggle("visible", on);
+  add5mins.classList.toggle("text-white/60", on);
+  add5mins.classList.toggle("border-white/60", on);
 
   controls.querySelectorAll("*").forEach(control => { //for each, hover states
   control.classList.toggle("hover:text-text", !on);
