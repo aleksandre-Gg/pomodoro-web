@@ -175,6 +175,27 @@ add5mins.addEventListener("click", () => {
   updateRing();
 })
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === " ") {
+    e.preventDefault(); 
+    toggleTimer();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "r" || e.key === "R") {
+    e.preventDefault(); 
+    resetTimer();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") {
+    e.preventDefault(); 
+    add5mins.click();
+  }
+});
+
 start.addEventListener("click", toggleTimer);
 pause.addEventListener("click", toggleTimer);
 reset.addEventListener("click", resetTimer);
