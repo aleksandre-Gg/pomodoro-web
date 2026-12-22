@@ -199,7 +199,7 @@ const presets = document.querySelectorAll("#presets button");
 let presetFocus = null;
 let presetBreak = null;
 
-presets.forEach((preset) => {
+presets.forEach((preset, index) => {
   preset.addEventListener("click", () => {
     const [focus, breakTime] = preset.textContent.split("/").map(Number);
     if (!focus || !breakTime) return;
@@ -217,6 +217,20 @@ presets.forEach((preset) => {
       }
     });
   });
+
+  preset.addEventListener("keydown", (e) => {
+    let newIndex //to store values
+
+    if (e.key === "ArrowLeft") {
+      newIndex = (index - 1 + presets.length) % presets.length
+    } else if (e.key === "ArrowRight"){
+      newIndex = (index + 1) % presets.length
+    } else return
+
+    e.preventDefault();
+    presets[newIndex].focus();
+    presets[newIndex].click();
+  })
 });
 
 const inputs = document.querySelectorAll("#settings-dialog input[type='text']");
