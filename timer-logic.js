@@ -1,7 +1,7 @@
 const start = document.getElementById("start-button");
 const reset = document.getElementById("reset-button");
 const pause = document.getElementById("pause-button");
-const plusMinutes = document.getElementById("minutes-button");
+const add5mins = document.getElementById("minutes-button");
 
 const timer = document.getElementById("timer");
 const ring =  document.getElementById("ring");
@@ -148,9 +148,6 @@ const toggleTimer = ("click", () => {
   }, 1000); //runs every sec
 })
 
-start.addEventListener("click", toggleTimer);
-pause.addEventListener("click", toggleTimer);
-
 const resetTimer = () => {
    clearInterval(interval)
    interval = null;
@@ -168,6 +165,16 @@ const resetTimer = () => {
    startToPause();
 }
 
+add5mins.addEventListener("click", () => {
+  timeRemaining = timeRemaining + 300
+  total = total + 300
+
+  updateTimer();
+  updateRing();
+})
+
+start.addEventListener("click", toggleTimer);
+pause.addEventListener("click", toggleTimer);
 reset.addEventListener("click", resetTimer);
 
 //modals
