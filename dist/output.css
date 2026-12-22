@@ -329,6 +329,12 @@
   .w-15 {
     width: calc(var(--spacing) * 15);
   }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-18 {
+    width: calc(var(--spacing) * 18);
+  }
   .w-20 {
     width: calc(var(--spacing) * 20);
   }
@@ -838,12 +844,6 @@
     translate: var(--tw-translate-x) var(--tw-translate-y);
   }
   @media (hover: hover) {
-    .hover\:bg-bg:hover {
-      background-color: var(--color-bg);
-    }
-    .hover\:bg-black:hover {
-      background-color: var(--color-black);
-    }
     .hover\:text-text:hover {
       color: var(--color-text);
     }
@@ -904,6 +904,9 @@
     }
     .md\:w-15 {
       width: calc(var(--spacing) * 15);
+    }
+    .md\:w-18 {
+      width: calc(var(--spacing) * 18);
     }
     .md\:w-20 {
       width: calc(var(--spacing) * 20);

@@ -1,6 +1,7 @@
 const start = document.getElementById("start-button");
 const reset = document.getElementById("reset-button");
 const pause = document.getElementById("pause-button");
+const add5mins = document.getElementById("minutes-button");
 
 const timer = document.getElementById("timer");
 const ring =  document.getElementById("ring");
@@ -147,9 +148,6 @@ const toggleTimer = ("click", () => {
   }, 1000); //runs every sec
 })
 
-start.addEventListener("click", toggleTimer);
-pause.addEventListener("click", toggleTimer);
-
 const resetTimer = () => {
    clearInterval(interval)
    interval = null;
@@ -167,6 +165,18 @@ const resetTimer = () => {
    startToPause();
 }
 
+add5mins.addEventListener("click", () => { 
+  if (timeRemaining + 300 > 59400) return //990 mins 
+
+  timeRemaining = timeRemaining + 300
+  total = total + 300
+
+  updateTimer();
+  updateRing();
+})
+
+start.addEventListener("click", toggleTimer);
+pause.addEventListener("click", toggleTimer);
 reset.addEventListener("click", resetTimer);
 
 //modals
@@ -336,7 +346,7 @@ let on = false;
 const toggleDeepFocus = () => {
   on = !on;
 
-  const keepElements = [backgroundBlack, timer, controls, focusModes, pause, reset, start];
+  const keepElements = [backgroundBlack, timer, controls, focusModes, pause, reset, start, plusMinutes];
 
   backgroundBlack.classList.toggle("opacity-100", on);
   backgroundBlack.classList.toggle("opacity-0", !on);
@@ -375,12 +385,12 @@ const toggleDeepFocus = () => {
   start.classList.toggle("text-bg", !on);
 
   start.classList.toggle("visible", on);
-  start.classList.toggle("bg-black", on);
   start.classList.toggle("border-white/60", on);
   start.classList.toggle("text-white/60", on);
 
-  start.classList.toggle("hover:bg-black", on);
-  start.classList.toggle("hover:text-white/60", on);
+  plusMinutes.classList.toggle("visible", on);
+  plusMinutes.classList.toggle("text-white/60", on);
+  plusMinutes.classList.toggle("border-white/60", on);
 
   controls.querySelectorAll("*").forEach(control => { //for each, hover states
   control.classList.toggle("hover:text-text", !on);
