@@ -166,7 +166,7 @@ const resetTimer = () => {
 }
 
 add5mins.addEventListener("click", () => { 
-  if (timeRemaining + 300 > 59400) return //999 mins 
+  if (timeRemaining + 300 > 59400) return //990 mins 
 
   timeRemaining = timeRemaining + 300
   total = total + 300
