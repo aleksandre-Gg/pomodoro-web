@@ -67,8 +67,9 @@
             <button id="pause-button" class="w-15 h-10 md:w-20 text-sm md:text-base hidden flex items-center justify-center cursor-pointer border-2 border-text rounded-full"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" stroke="currentColor" stroke-width="1.44"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M9 7C9 6.44772 8.55228 6 8 6C7.44772 6 7 6.44772 7 7V17C7 17.5523 7.44772 18 8 18C8.55228 18 9 17.5523 9 17V7ZM17 7C17 6.44772 16.5523 6 16 6C15.4477 6 15 6.44772 15 7V17C15 17.5523 15.4477 18 16 18C16.5523 18 17 17.5523 17 17V7Z"></path> </g></svg></button>
             <button id="start-button" class="w-25 h-10 md:w-30 text-sm md:text-base flex items-center justify-center cursor-pointer border-2 border-text bg-text rounded-full text-bg px-6 py-2">Start</button>
             <button id="minutes-button" class="w-18 h-10 md:w-20 text-sm md:text-base flex items-center justify-center cursor-pointer border-2 border-text rounded-full">+5 min</button>
-        </div>
-
+        </div>		
+	  </section>
+    </main>
 		<!--settings modal window-->
     	<dialog id="settings-dialog" class="dialog backdrop:bg-black/60 text-left rounded-lg bg-bg dark:bg-neutral-800 p-4 mx-auto my-auto w-100 h-125 md:w-140 md:h-140">
         	<div class="flex justify-between items-center border-b-1 border-text/40 pb-2">
@@ -257,7 +258,107 @@
 				</div>
 			</div>
 		</dialog>
-	  </section>
-    </main>
+		<!--statistics-->
+		<dialog id="statistics-dialog" class="dialog backdrop:bg-black/60 text-left rounded-lg bg-bg dark:bg-neutral-800 p-4 mx-auto my-auto w-100 h-125 md:w-160 md:h-140">
+        	<div class="flex justify-between items-center border-b-1 border-text/40 pb-2">
+            	<h1 class="text-lg md:text-xl text-text/70">Statistics</h1>
+            	<button class="close-button focus:outline-none cursor-pointer text-3xl md:text-4xl text-text/40 font-normal">&times;</button>
+        	</div>
+			<!--overview-->
+			<div class="flex mb-auto gap-4 mt-2">
+    			<div class="flex-1">
+      			<p class="font-semibold text-text text-base md:text-lg">Weekly overview</p>
+      			<p class="text-text/60 text-sm md:text-base">14h 50m This week</p>
+    		    </div>
+				<!--streak-->
+				<div class="flex text-accent gap-1 items-end mb-auto">
+					<svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 md:w-8 md:h-8" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M5.926 20.574a7.26 7.26 0 0 0 3.039 1.511c.107.035.179-.105.107-.175-2.395-2.285-1.079-4.758-.107-5.873.693-.796 1.68-2.107 1.608-3.865 0-.176.18-.317.322-.211 1.359.703 2.288 2.25 2.538 3.515.394-.386.537-.984.537-1.511 0-.176.214-.317.393-.176 1.287 1.16 3.503 5.097-.072 8.19-.071.071 0 .212.072.177a8.761 8.761 0 0 0 3.003-1.442c5.827-4.5 2.037-12.48-.43-15.116-.321-.317-.893-.106-.893.351-.036.95-.322 2.004-1.072 2.707-.572-2.39-2.478-5.105-5.195-6.441-.357-.176-.786.105-.75.492.07 3.27-2.063 5.352-3.922 8.059-1.645 2.425-2.717 6.89.822 9.808z"></path></g></svg>
+					<div class="flex flex-col">
+					<span class="flex justify-end text-text/60 text-xs md:text-sm leading-6 md:leading-7">Streak:</span>
+					<span class="text-text text-base md:text-lg font-bold leading-5 md:leading-6">12 Days</span>
+					</div>
+				</div>
+  		    </div>
+			<div class="flex flex-col md:w-90 h-60 md:h-70 border border-1 border-text/40 rounded-xl mt-4">
+				<div class="flex gap-2 justify-end items-center pt-2 pr-2">
+					<button class="cursor-pointer rounded-md border-2 border-accent bg-accent text-text text-sm md:text-base p-1">Week</button>
+					<button class="cursor-pointer rounded-md border-2 border-accent bg-bg text-accent text-sm dark:bg-neutral-800 md:text-base p-1">Month</button>
+					<button class="cursor-pointer rounded-md border-2 border-accent bg-bg text-accent text-sm dark:bg-neutral-800 md:text-base p-1">All-time</button>
+				</div>
+				<div class="relative flex-1 min-h-0 flex gap-2 m-2 pl-6">
+					<!--hrs-->
+					<div class="absolute inset-0 flex flex-col justify-between pb-3 text-text/60 text-xs">
+						<div class="flex items-center gap-2">
+  							<span>4</span>
+  							<div class="flex-1 border-t border-text/30"></div>
+						</div>
+						<div class="flex items-center gap-2">
+  							<span>3</span>
+  							<div class="flex-1 border-t border-text/30"></div>
+						</div>
+						<div class="flex items-center gap-2">
+  							<span>2</span>
+  							<div class="flex-1 border-t border-text/30"></div>
+						</div>
+						<div class="flex items-center gap-2">
+  							<span>1</span>
+  							<div class="flex-1 border-t border-text/30"></div>
+						</div>
+						<div class="flex items-center gap-2">
+  							<span>0</span>
+  							<div class="flex-1 border-t border-text/30"></div>
+						</div>
+					</div>
+				<!--mon-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-30 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Mon</span>
+  				</div>
+				<!--tue-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-15 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Tue</span>
+  				</div>
+				<!--wed-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-20 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Wed</span>
+  				</div>
+				<!--thu-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-25 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Thu</span>
+  				</div>
+				<!--fri-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-15 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Fri</span>
+  				</div>
+				<!--sat-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-10 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Sat</span>
+  				</div>
+				<!--sun-->
+  				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
+   				<div class="flex flex-1 items-end justify-center">
+     				<span class="cursor-pointer w-3 md:w-5 h-25 rounded-t bg-accent justify-center"></span>
+    			</div>
+    				<span class="text-xs text-text/60">Sun</span>
+  				</div>
+			</div>
+		</dialog>
 </body>
 </html>

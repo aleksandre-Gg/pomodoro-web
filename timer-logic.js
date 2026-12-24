@@ -16,6 +16,9 @@ const customizeWindow = document.getElementById("customize-dialog");
 const settingsNav = document.getElementById("settings");
 const settingsWindow = document.getElementById("settings-dialog");
 
+const statsNav = document.getElementById("statistics");
+const statsWindow = document.getElementById("statistics-dialog");
+
 const focusInput = document.getElementById("input-focus");
 const breakInput = document.getElementById("input-break");
 const breakToggle = document.getElementById("break-toggle");
@@ -207,6 +210,10 @@ settingsNav.addEventListener("click", () => {
 
 customizeNav.addEventListener("click", () => {
     customizeWindow.showModal();
+})
+
+statsNav.addEventListener("click", () => {
+    statsWindow.showModal();
 })
 
 closeButton.forEach((button) => {
