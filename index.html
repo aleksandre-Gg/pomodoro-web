@@ -47,19 +47,20 @@
 		</div>
 		<!--timer & focus-->
 		<div class="m-3 md:m-4 text-xl md:text-2xl">
-		  <div id="timer-ring" class="relative mx-auto p-3 md:p-6 rounded-full w-56 h-56 md:w-64 md:h-64 flex flex-col items-center justify-center">
+		  <div id="timer-ring" class="relative mx-auto p-5 md:p-6 rounded-full w-60 h-60 md:w-68 md:h-68 flex flex-col items-center justify-center">
 			<svg viewBox="0 0 100 100" class="absolute w-full h-full inset-0 -rotate-90">
 			  <circle cx="50" cy="50" r="45" fill="none" stroke-width="4" class="stroke-text/40"/>
 			  <circle cx="50" cy="50" r="45" fill="none" stroke-width="4"/>
 			  <circle id="ring" cx="50" cy="50" r="45" fill="none" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1.01 2" stroke-dashoffset="0" class="stroke-accent transition-[stroke-dashoffset] duration-1000 ease-linear"/>
 			</svg>
-			<div id="timer" class="relative text-4xl text-countdown md:text-5xl my-4 md:my-6"></div>
+			<div id="timer" class="relative text-5xl text-countdown md:text-6xl my-4"></div>
 			   <div class="flex gap-2 items-center text-countdown/60" id="focus-modes">
 				  <span id="focus">Focus</span>
 				  <span id="divider">|</span> 
 				  <span id="break">Break</span>
 				</div>
 		  	</div>
+			<div id="session" class="text-text/60 text-lg md:text-xl mt-2">Session 1</div>
 		</div>
 		<!--buttons-->
 		<div class="action-buttons flex justify-center gap-6 text-sm text-text">
@@ -268,43 +269,43 @@
 			<div class="flex mb-auto gap-4 mt-2">
     			<div class="flex-1">
       			<p class="font-semibold text-text text-base md:text-lg">Weekly overview</p>
-      			<p class="text-text/60 text-sm md:text-base">14h 50m This week</p>
+      			<p id="weekly-hours" class="text-text/60 text-sm md:text-base">14h 50m This week</p>
     		    </div>
 				<!--streak-->
 				<div class="flex text-accent gap-1 items-end mb-auto">
 					<svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 md:w-8 md:h-8" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M5.926 20.574a7.26 7.26 0 0 0 3.039 1.511c.107.035.179-.105.107-.175-2.395-2.285-1.079-4.758-.107-5.873.693-.796 1.68-2.107 1.608-3.865 0-.176.18-.317.322-.211 1.359.703 2.288 2.25 2.538 3.515.394-.386.537-.984.537-1.511 0-.176.214-.317.393-.176 1.287 1.16 3.503 5.097-.072 8.19-.071.071 0 .212.072.177a8.761 8.761 0 0 0 3.003-1.442c5.827-4.5 2.037-12.48-.43-15.116-.321-.317-.893-.106-.893.351-.036.95-.322 2.004-1.072 2.707-.572-2.39-2.478-5.105-5.195-6.441-.357-.176-.786.105-.75.492.07 3.27-2.063 5.352-3.922 8.059-1.645 2.425-2.717 6.89.822 9.808z"></path></g></svg>
 					<div class="flex flex-col">
 					<span class="flex justify-end text-text/60 text-xs md:text-sm leading-6 md:leading-7">Streak:</span>
-					<span class="text-text text-base md:text-lg font-bold leading-5 md:leading-6">12 Days</span>
+					<span id="streak-days" class="text-text text-base md:text-lg font-bold leading-5 md:leading-6">12 Days</span>
 					</div>
 				</div>
   		    </div>
 			<div class="flex flex-col md:w-90 h-60 md:h-70 border border-1 border-text/40 rounded-xl mt-4">
 				<div class="flex gap-2 justify-end items-center pt-2 pr-2">
-					<button class="cursor-pointer rounded-md border-2 border-accent bg-accent text-text text-sm md:text-base p-1">Week</button>
-					<button class="cursor-pointer rounded-md border-2 border-accent bg-bg text-accent text-sm dark:bg-neutral-800 md:text-base p-1">Month</button>
-					<button class="cursor-pointer rounded-md border-2 border-accent bg-bg text-accent text-sm dark:bg-neutral-800 md:text-base p-1">All-time</button>
+					<button id="week" class="cursor-pointer rounded-md border-2 border-accent bg-accent text-text text-sm md:text-base p-1">Week</button>
+					<button id="month" class="cursor-pointer rounded-md border-2 border-accent bg-bg text-accent text-sm dark:bg-neutral-800 md:text-base p-1">Month</button>
+					<button id="all-time" class="cursor-pointer rounded-md border-2 border-accent bg-bg text-accent text-sm dark:bg-neutral-800 md:text-base p-1">All-time</button>
 				</div>
 				<div class="relative flex-1 min-h-0 flex gap-2 m-2 pl-6">
 					<!--hrs-->
 					<div class="absolute inset-0 flex flex-col justify-between pb-3 text-text/60 text-xs">
-						<div class="flex items-center gap-2">
+						<div class="hours flex items-center gap-2">
   							<span>4</span>
   							<div class="flex-1 border-t border-text/30"></div>
 						</div>
-						<div class="flex items-center gap-2">
+						<div class="hours flex items-center gap-2">
   							<span>3</span>
   							<div class="flex-1 border-t border-text/30"></div>
 						</div>
-						<div class="flex items-center gap-2">
+						<div class="hours flex items-center gap-2">
   							<span>2</span>
   							<div class="flex-1 border-t border-text/30"></div>
 						</div>
-						<div class="flex items-center gap-2">
+						<div class="hours flex items-center gap-2">
   							<span>1</span>
   							<div class="flex-1 border-t border-text/30"></div>
 						</div>
-						<div class="flex items-center gap-2">
+						<div class="hours flex items-center gap-2">
   							<span>0</span>
   							<div class="flex-1 border-t border-text/30"></div>
 						</div>
@@ -312,49 +313,49 @@
 				<!--mon-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-30 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-30 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Mon</span>
   				</div>
 				<!--tue-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-15 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-15 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Tue</span>
   				</div>
 				<!--wed-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-20 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-20 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Wed</span>
   				</div>
 				<!--thu-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-25 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-25 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Thu</span>
   				</div>
 				<!--fri-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-15 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-15 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Fri</span>
   				</div>
 				<!--sat-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-10 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-10 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Sat</span>
   				</div>
 				<!--sun-->
   				<div class="relative z-10 flex flex-1 flex-col items-center gap-1">
    				<div class="flex flex-1 items-end justify-center">
-     				<span class="cursor-pointer w-3 md:w-5 h-25 rounded-t bg-accent justify-center"></span>
+     				<span class="chart cursor-pointer w-3 md:w-5 h-25 rounded-t bg-accent justify-center"></span>
     			</div>
     				<span class="text-xs text-text/60">Sun</span>
   				</div>

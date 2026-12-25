@@ -8,7 +8,7 @@ const ring =  document.getElementById("ring");
 const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
 
-const dialog = document.querySelector(".dialog");
+const session = document.getElementById("session")
 
 const customizeNav = document.getElementById("customize");
 const customizeWindow = document.getElementById("customize-dialog");
@@ -97,7 +97,18 @@ const updateModeLabels = () => {
     }
 }
 
-const toggleTimer = ("click", () => {
+const today = new Date().toDateString() //todays date
+let sessionCount = 1
+const completedToday = sessionCount - 1
+
+if (localStorage.getItem("sessionDate") === today) {
+  sessionCount = Number(localStorage.getItem("sessionCount")) || 1
+} else {
+  localStorage.setItem("sessionDate", today); //reset
+  localStorage.setItem("sessionCount", sessionCount);
+}
+
+const toggleTimer = () => {
     if (isRunning) { //pause event! stop interval, timeRemaining stores its value
         clearInterval(interval)
         interval = null;
@@ -120,11 +131,16 @@ const toggleTimer = ("click", () => {
 
     if (timeRemaining < 0) { //timer is below 0, switching to break/focus
         if (mode === "focus") {
+            sessionCount++
+            completedToday = sessionCount - 1;
+            localStorage.setItem("sessionCount", sessionCount)
+            localStorage.setItem("sessionDate", new Date().toDateString())
             mode = "break"
             ring.classList.remove("stroke-accent");
             ring.classList.add("stroke-break-ring")
         } else {
             mode = "focus"
+            session.textContent = `Session ${sessionCount}` //display after break is over
             ring.classList.remove("stroke-break-ring");
             ring.classList.add("stroke-accent")
         }   
@@ -149,7 +165,7 @@ const toggleTimer = ("click", () => {
 
     updateTimer();  
   }, 1000); //runs every sec
-})
+}
 
 const resetTimer = () => {
    clearInterval(interval)
@@ -158,7 +174,8 @@ const resetTimer = () => {
    mode = "focus"
    total = durations[mode]
    timeRemaining = total;
-
+   session.textContent = `Session ${sessionCount}`
+   
    updateTimer();
    dimLabels();
 
@@ -453,6 +470,12 @@ document.addEventListener("keydown", (e) => {
 
 deepFocusSpan.addEventListener("click", toggleDeepFocus);
 
+//statistics
+const charts = document.querySelectorAll(".chart")
+const statsHours = document.querySelectorAll(".hours")
+const weeklyHours = document.getElementById("weekly-hours")
+
+const dailyTotals = [0, 0, 0, 0, 0, 0, 0] 
 
 applyMode()
 applyColor()
