@@ -97,9 +97,8 @@ const updateModeLabels = () => {
     }
 }
 
-const today = new Date().toDateString() //todays date
+let today = new Date().toDateString() //todays date
 let sessionCount = 1
-const completedToday = sessionCount - 1
 
 if (localStorage.getItem("sessionDate") === today) {
   sessionCount = Number(localStorage.getItem("sessionCount")) || 1
@@ -107,6 +106,8 @@ if (localStorage.getItem("sessionDate") === today) {
   localStorage.setItem("sessionDate", today); //reset
   localStorage.setItem("sessionCount", sessionCount);
 }
+
+let completedToday = sessionCount - 1
 
 const toggleTimer = () => {
     if (isRunning) { //pause event! stop interval, timeRemaining stores its value
