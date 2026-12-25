@@ -97,17 +97,18 @@ const updateModeLabels = () => {
     }
 }
 
-let today = new Date().toDateString() //todays date
+const getToday = () => new Date().toDateString(); //todays date
 let sessionCount = 1
 
-if (localStorage.getItem("sessionDate") === today) {
+if (localStorage.getItem("sessionDate") === getToday()) {
   sessionCount = Number(localStorage.getItem("sessionCount")) || 1
 } else {
-  localStorage.setItem("sessionDate", today); //reset
+  localStorage.setItem("sessionDate", getToday()); //reset
   localStorage.setItem("sessionCount", sessionCount);
 }
 
 let completedToday = sessionCount - 1
+session.textContent = `Session ${sessionCount}`;
 
 const toggleTimer = () => {
     if (isRunning) { //pause event! stop interval, timeRemaining stores its value
@@ -132,19 +133,25 @@ const toggleTimer = () => {
 
     if (timeRemaining < 0) { //timer is below 0, switching to break/focus
         if (mode === "focus") {
-            sessionCount++
-            completedToday = sessionCount - 1;
+            const currentDay = getToday();
+            if (localStorage.getItem("sessionDate") !== currentDay) {
+            sessionCount = 2; //counts towards new day, if session is spanning past midnight
+            } else {
+            sessionCount++;
+            }
             localStorage.setItem("sessionCount", sessionCount)
-            localStorage.setItem("sessionDate", new Date().toDateString())
+            localStorage.setItem("sessionDate", currentDay)
+            completedToday = sessionCount - 1;
+
             mode = "break"
             ring.classList.remove("stroke-accent");
             ring.classList.add("stroke-break-ring")
-        } else {
+          } else {
             mode = "focus"
             session.textContent = `Session ${sessionCount}` //display after break is over
             ring.classList.remove("stroke-break-ring");
             ring.classList.add("stroke-accent")
-        }   
+          }   
 
         total = durations[mode]
         timeRemaining = total
