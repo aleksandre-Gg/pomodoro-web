@@ -9,6 +9,8 @@ const timeFocus = document.getElementById("focus")
 const timeBreak = document.getElementById("break")
 
 const session = document.getElementById("session")
+const sessionRename = document.getElementById("session-rename")
+const sessionWindow = document.getElementById("session-dialog");
 
 const customizeNav = document.getElementById("customize");
 const customizeWindow = document.getElementById("customize-dialog");
@@ -23,9 +25,9 @@ const focusInput = document.getElementById("input-focus");
 const breakInput = document.getElementById("input-break");
 const breakToggle = document.getElementById("break-toggle");
 
-const saveButton = document.querySelector(".save-button");
 const clearButton = document.querySelector(".clear-button");
 const closeButton = document.querySelectorAll(".close-button");
+const cancelButton = document.querySelectorAll(".cancel-button");
 
 let mode = "focus"
 let autoSwitch = true; //breakToggle default
@@ -109,6 +111,23 @@ if (localStorage.getItem("sessionDate") === getToday()) {
 
 let completedToday = sessionCount - 1
 session.textContent = `Session ${sessionCount}`;
+
+let customName = localStorage.getItem("customSessionName") || "";
+const sessionInput = document.getElementById("session-text")
+
+const updateCustomSession = () => {
+  session.textContent = customName || `Session ${sessionCount}`;
+}
+
+const sessionSaveButton = sessionWindow.querySelector(".save-button");
+sessionSaveButton.addEventListener("click", () => {
+  customName = sessionInput.value.trim();
+  localStorage.setItem("customSessionName", customName);
+  updateCustomSession();
+  sessionWindow.close();
+});
+
+updateCustomSession();
 
 const toggleTimer = () => {
     if (isRunning) { //pause event! stop interval, timeRemaining stores its value
@@ -204,6 +223,8 @@ add5mins.addEventListener("click", () => {
 })
 
 document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea")) return;
+
   if (e.key === " ") {
     e.preventDefault(); 
     toggleTimer();
@@ -211,6 +232,8 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea")) return;
+
   if (e.key === "r" || e.key === "R") {
     e.preventDefault(); 
     resetTimer();
@@ -218,6 +241,8 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea")) return;
+
   if (e.key === "ArrowUp") {
     e.preventDefault(); 
     add5mins.click();
@@ -241,9 +266,19 @@ statsNav.addEventListener("click", () => {
     statsWindow.showModal();
 })
 
+sessionRename.addEventListener("click", () => {
+    sessionWindow.showModal();
+})
+
 closeButton.forEach((button) => {
     button.addEventListener("click", () => {
         button.closest("dialog").close(); //closest dialog to button
+    });
+});
+
+cancelButton.forEach((button) => {
+    button.addEventListener("click", () => {
+        button.closest("dialog").close();
     });
 });
 
@@ -320,7 +355,8 @@ const saveChanges = () => {
   settingsWindow.close();
 };
 
-saveButton.addEventListener("click", saveChanges);
+const settingsSaveButton = settingsWindow.querySelector(".save-button");
+settingsSaveButton.addEventListener("click", saveChanges)
 
 const resetInputs = () => {
   focusInput.value = "";

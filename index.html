@@ -60,8 +60,28 @@
 				  <span id="break">Break</span>
 				</div>
 		  	</div>
-			<div id="session" class="text-text/60 text-lg md:text-xl mt-2">Session 1</div>
-		</div>
+			<!--session-->
+			<button type="button" id="session-rename" class="cursor-pointer text-text/60 flex items-center mx-auto">
+				<span id="session" class="mt-2 text-lg md:text-xl">Session 1</span>
+				<svg fill="currentColor" class="w-7 h-7 mt-1 md:w-8 md:h-8 md:mt-0" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M9.6 40.4l2.5-9.9L27 15.6l7.4 7.4-14.9 14.9-9.9 2.5zm4.3-8.9l-1.5 6.1 6.1-1.5L31.6 23 27 18.4 13.9 31.5z"></path><path d="M17.8 37.3c-.6-2.5-2.6-4.5-5.1-5.1l.5-1.9c3.2.8 5.7 3.3 6.5 6.5l-1.9.5z"></path><path d="M29.298 19.287l1.414 1.414-13.01 13.02-1.414-1.41z"></path><path d="M11 39l2.9-.7c-.3-1.1-1.1-1.9-2.2-2.2L11 39z"></path><path d="M35 22.4L27.6 15l3-3 .5.1c3.6.5 6.4 3.3 6.9 6.9l.1.5-3.1 2.9zM30.4 15l4.6 4.6.9-.9c-.5-2.3-2.3-4.1-4.6-4.6l-.9.9z"></path></g></svg>
+			</button>
+		    </div>
+			<dialog id="session-dialog" class="dialog backdrop:bg-black/60 text-left rounded-lg bg-bg dark:bg-neutral-800 p-4 mx-auto my-auto w-90 h-60 md:w-100 md:h-60">
+				<div class="flex justify-between items-center border-b-1 border-text/40 pb-2">
+            	<h1 class="text-lg md:text-xl text-text/70">Edit session name</h1>
+            		<button class="close-button focus:outline-none cursor-pointer text-3xl md:text-4xl text-text/40 font-normal">&times;</button>
+        		</div>
+    				<div class="relative flex items-center h-12 px-3 rounded border-2 border-text/60 focus-within:border-2 focus-within:border-accent mt-8">
+      					<input type="text" id="session-text" maxlength="30"  class="peer w-full bg-transparent text-base text-text caret-accent focus:outline-none"/>
+      					<label for="session-text" class="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-bg dark:bg-neutral-800 px-1 text-xs text-text/60 transition-all peer-focus:text-accent">Session name</label>
+    				</div>
+    				<p class="mt-1 text-xs text-text/60">Enter a new name</p>
+					<p class="hidden mt-1 text-xs text-text/60">Maximum allowed characters: 30</p>
+				<div class="mt-6 flex justify-center items-center gap-4">
+					<button class="cancel-button w-20 h-8 text-sm md:text-base cursor-pointer border-2 border-text rounded-full text-text">Cancel</button>
+					<button class="save-button w-20 h-8 text-sm md:text-base cursor-pointer border-2 border-text rounded-full bg-text text-bg">Save</button>
+				</div>
+			</dialog>
 		<!--buttons-->
 		<div class="action-buttons flex justify-center gap-6 text-sm text-text">
             <button id="reset-button" class="w-16 h-10 md:w-18 text-sm md:text-base flex items-center justify-center cursor-pointer border-2 border-text rounded-full text-text px-6 py-2"><svg fill=currentColor viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M960 0v213.333c411.627 0 746.667 334.934 746.667 746.667S1371.627 1706.667 960 1706.667 213.333 1371.733 213.333 960c0-197.013 78.4-382.507 213.334-520.747v254.08H640V106.667H53.333V320h191.04C88.64 494.08 0 720.96 0 960c0 529.28 430.613 960 960 960s960-430.72 960-960S1489.387 0 960 0" fill-rule="evenodd"></path> </g></svg></button>
