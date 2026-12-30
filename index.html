@@ -71,16 +71,18 @@
             	<h1 class="text-lg md:text-xl text-text/70">Edit session name</h1>
             		<button class="close-button focus:outline-none cursor-pointer text-3xl md:text-4xl text-text/40 font-normal">&times;</button>
         		</div>
-    				<div class="relative flex items-center h-12 px-3 rounded border-2 border-text/60 focus-within:border-2 focus-within:border-accent mt-8">
-      					<input type="text" id="session-text" maxlength="30"  class="peer w-full bg-transparent text-base text-text caret-accent focus:outline-none"/>
-      					<label for="session-text" class="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-bg dark:bg-neutral-800 px-1 text-xs text-text/60 transition-all peer-focus:text-accent">Session name</label>
+				<div id="session-field" class="group mt-8">
+    				<div class="relative flex items-center h-12 px-3 rounded border-2 border-text/60 focus-within:border-2 focus-within:border-accent group-data-limit:border-red-600!">
+      					<input type="text" id="session-text" maxlength="50"  class="peer w-full bg-transparent text-base text-text caret-accent focus:outline-none"/>
+      					<label for="session-text" class="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-bg dark:bg-neutral-800 px-1 text-xs text-text/60 transition-all peer-focus:text-accent group-data-limit:text-red-600!">Session name</label>
     				</div>
-    				<p id="enter-new" class="mt-1 text-xs text-text/60">Enter a new name</p>
-					<p id="max-reached" class="hidden mt-1 text-xs">Maximum allowed characters: 30</p>
+    				<p id="enter-new" class="mt-1 text-xs text-text/60 group-data-limit:hidden">Enter a new name</p>
+					<p id="max-reached" class="hidden mt-1 text-xs text-red-600 group-data-limit:block">Maximum allowed characters: 50</p>
 				<div class="mt-6 flex justify-center items-center gap-4">
 					<button class="cancel-button w-20 h-8 text-sm md:text-base cursor-pointer border-2 border-text rounded-full text-text">Cancel</button>
 					<button class="save-button w-20 h-8 text-sm md:text-base cursor-pointer border-2 border-text rounded-full bg-text text-bg">Save</button>
 				</div>
+			    </div>
 			</dialog>
 		<!--buttons-->
 		<div class="action-buttons flex justify-center gap-6 text-sm text-text">

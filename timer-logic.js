@@ -115,8 +115,7 @@ session.textContent = `Session ${sessionCount}`;
 let customName = localStorage.getItem("customSessionName") || "";
 
 const sessionInput = document.getElementById("session-text")
-const maxReached = document.getElementById("max-reached")
-const enterNewName =  document.getElementById("enter-new")
+const sessionField = document.getElementById("session-field")
 
 const updateCustomSession = () => {
   session.textContent = customName || `Session ${sessionCount}`;
@@ -126,12 +125,21 @@ const sessionSaveButton = sessionWindow.querySelector(".save-button");
 sessionSaveButton.addEventListener("click", () => {
   customName = sessionInput.value.trim();
   localStorage.setItem("customSessionName", customName);
+
   updateCustomSession();
   sessionWindow.close();
 });
 
+const checkLimit = () => {
+  const atLimit = sessionInput.value.length >= sessionInput.maxLength
+  sessionField.toggleAttribute("data-limit", atLimit)
+}
+
+sessionInput.addEventListener("input", checkLimit)
+
 sessionWindow.addEventListener("close", () => {
   sessionInput.value = ""
+  checkLimit()
 })
 
 updateCustomSession();
