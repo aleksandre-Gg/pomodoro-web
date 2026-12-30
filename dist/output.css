@@ -404,6 +404,9 @@
   .w-full {
     width: 100%;
   }
+  .max-w-\[25ch\] {
+    max-width: 25ch;
+  }
   .flex-1 {
     flex: 1;
   }
@@ -772,6 +775,9 @@
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+  .wrap-break-word {
+    overflow-wrap: break-word;
   }
   .text-accent {
     color: var(--color-accent);
