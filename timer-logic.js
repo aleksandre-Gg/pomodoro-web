@@ -113,7 +113,10 @@ let completedToday = sessionCount - 1
 session.textContent = `Session ${sessionCount}`;
 
 let customName = localStorage.getItem("customSessionName") || "";
+
 const sessionInput = document.getElementById("session-text")
+const maxReached = document.getElementById("max-reached")
+const enterNewName =  document.getElementById("enter-new")
 
 const updateCustomSession = () => {
   session.textContent = customName || `Session ${sessionCount}`;
@@ -126,6 +129,10 @@ sessionSaveButton.addEventListener("click", () => {
   updateCustomSession();
   sessionWindow.close();
 });
+
+sessionWindow.addEventListener("close", () => {
+  sessionInput.value = ""
+})
 
 updateCustomSession();
 
