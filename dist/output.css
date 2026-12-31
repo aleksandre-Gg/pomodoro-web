@@ -8,7 +8,6 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-red-600: oklch(57.7% 0.245 27.325);
     --color-red-700: oklch(50.5% 0.213 27.518);
     --color-neutral-400: oklch(70.8% 0 none);
     --color-neutral-800: oklch(26.9% 0 none);
@@ -404,8 +403,8 @@
   .w-full {
     width: 100%;
   }
-  .max-w-\[25ch\] {
-    max-width: 25ch;
+  .max-w-\[20ch\] {
+    max-width: 20ch;
   }
   .flex-1 {
     flex: 1;
@@ -794,8 +793,8 @@
       color: color-mix(in oklab, var(--color-countdown) 60%, transparent);
     }
   }
-  .text-red-600 {
-    color: var(--color-red-600);
+  .text-red-700 {
+    color: var(--color-red-700);
   }
   .text-text {
     color: var(--color-text);
@@ -904,11 +903,11 @@
   :is(:where(.group)[data-limit] .group-data-limit\:hidden) {
     display: none;
   }
-  :is(:where(.group)[data-limit] .group-data-limit\:border-red-600\!) {
-    border-color: var(--color-red-600) !important;
+  :is(:where(.group)[data-limit] .group-data-limit\:border-red-700\!) {
+    border-color: var(--color-red-700) !important;
   }
-  :is(:where(.group)[data-limit] .group-data-limit\:text-red-600\!) {
-    color: var(--color-red-600) !important;
+  :is(:where(.group)[data-limit] .group-data-limit\:text-red-700\!) {
+    color: var(--color-red-700) !important;
   }
   :is(:where(.peer):checked ~ .peer-checked\:grid) {
     display: grid;
